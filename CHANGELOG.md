@@ -60,4 +60,6 @@ project was called eos-mcp until this release).
   without Claude Code). Planned for a later release.
 - Remote or phone access. The HTTP + OAuth transport is built but parked.
 - A proscenium or thrust venue has not yet been tested on real hardware.
-- Not published to PyPI.
+- Not yet on PyPI or in the official MCP Registry. `server.json` and the
+  `Publish` workflow are ready; they need the owner's PyPI account set up as
+  a trusted publisher first.

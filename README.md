@@ -34,6 +34,14 @@ Already have uv? Then it is one Claude Code command:
 
 Then start Claude Code and say **"help me set up my theater."** Full walk-through, console settings and troubleshooting: [docs/install.md](docs/install.md).
 
+<!-- mcp-name: io.github.hufcat05/standby-lx -->
+
+### Look before you install
+
+[![Standby LX MCP server](https://glama.ai/mcp/servers/hufcat05/eos-mcp/badges/score.svg)](https://glama.ai/mcp/servers/hufcat05/eos-mcp)
+
+The [Glama listing](https://glama.ai/mcp/servers/hufcat05/eos-mcp) (still under the project's old name) lets you browse all of the server's tools and see its quality score without installing anything.
+
 ## Founding venues wanted
 
 This has run on ETCnomad and on one real console, in one in-the-round theater. It needs more rooms. If you have an Eos-family console and an afternoon when the stage is dark, [docs/test-at-your-venue.md](docs/test-at-your-venue.md) says what to try and what to send back. Skeptical of AI near your rig? You can help without using it at all: run one of the probe scripts on your console and post what it printed.

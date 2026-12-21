@@ -589,7 +589,7 @@ venues.
   which is not shipped context; that is intended). From a clean copy of the
   tree, the exact plugin launch command started the server and answered
   `initialize` + `tools/list` (51 tools) with empty console settings.
-  pytest: 539 passed, 2 skipped; ruff clean.
+  pytest: 540 passed, 2 skipped; ruff clean.
   **NOT verified:** a real `claude plugin install` from GitHub on a second
   machine, either installer script end to end, macOS/Linux, and how Claude
   Code substitutes an unset plugin option (the server now treats an empty
@@ -605,6 +605,12 @@ venues.
   report issue form, and the README's "Founding venues wanted" section.
 - **Community:** GitHub Discussions enabled; `CODE_OF_CONDUCT.md`,
   `SECURITY.md`, issue forms (bug, venue report, probe run), `CHANGELOG.md`.
+- **Directory listings prepared:** `server.json` (official MCP Registry
+  manifest, PyPI package type), the registry's ownership marker in the
+  README, and `.github/workflows/publish.yml` (manual run from a release
+  tag: PyPI via trusted publishing, then the registry via GitHub OIDC; no
+  stored secrets). **The workflow has never run** — it needs the owner to
+  register a pending trusted publisher on PyPI first.
 - **Documented as coming, not built:** connecting from an API-based Claude
   (an agent or app on the Claude API, no Claude Code). Own PR later.
 

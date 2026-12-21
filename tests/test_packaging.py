@@ -106,3 +106,22 @@ def test_plugin_setting_overrides_the_default(monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setenv("EOS_MCP_CONSOLE_PORT", "3032")
     settings = EosSettings(_env_file=None)
     assert (settings.console_host, settings.console_port) == ("10.101.1.50", 3032)
+
+
+def test_registry_manifest_matches_the_package() -> None:
+    """server.json is what the official MCP Registry lists. It must name the
+    package PyPI really serves, at the version this tree builds, and the
+    README must carry the ownership marker the registry looks for."""
+    server = _json("server.json")
+    project = _pyproject()["project"]
+    assert server["version"] == project["version"]
+    assert len(server["description"]) <= 100  # registry limit
+    [package] = server["packages"]
+    assert package["registryType"] == "pypi"
+    assert package["identifier"] == project["name"]
+    assert package["version"] == project["version"]
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert f"<!-- mcp-name: {server['name']} -->" in readme
+    for var in package["environmentVariables"]:
+        field = var["name"].removeprefix("EOS_MCP_").lower()
+        assert field in EosSettings.model_fields, var["name"]

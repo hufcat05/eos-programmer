@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.hufcat05/standby-lx",
+  "title": "Standby LX",
+  "description": "Natural-language programming for ETC Eos lighting consoles over OSC. Offline programming only.",
+  "repository": {
+    "url": "https://github.com/hufcat05/standby-lx",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "standby-lx",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "EOS_MCP_CONSOLE_HOST",
+          "description": "IP address of the Eos console. Defaults to 127.0.0.1 (ETCnomad on this computer).",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        },
+        {
+          "name": "EOS_MCP_CONSOLE_PORT",
+          "description": "The console's OSC TCP port. Defaults to 9000; a real console is usually 3032.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
