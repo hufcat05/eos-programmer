@@ -1,0 +1,15 @@
+{
+  "name": "standby-lx",
+  "description": "Standby LX: natural-language programming for ETC Eos lighting consoles. One plugin: the MCP server and its skills.",
+  "owner": {
+    "name": "hufcat05",
+    "url": "https://github.com/hufcat05"
+  },
+  "plugins": [
+    {
+      "name": "standby-lx",
+      "source": "./",
+      "description": "Natural-language programming for ETC Eos lighting consoles over OSC. Offline programming only: AI-built cues stay in a sandbox cue list until you explicitly promote them."
+    }
+  ]
+}

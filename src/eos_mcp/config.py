@@ -1,4 +1,4 @@
-"""Runtime settings for eos-mcp."""
+"""Runtime settings for standby-lx."""
 
 from __future__ import annotations
 
@@ -15,7 +15,13 @@ class EosSettings(BaseSettings):
     points may also accept overrides at runtime.
     """
 
-    model_config = SettingsConfigDict(env_prefix="EOS_MCP_", env_file=".env", extra="ignore")
+    # env_ignore_empty: an EMPTY variable means "not set", so defaults apply.
+    # The Claude Code plugin passes the console host/port through from its
+    # optional settings; an unconfigured one can arrive as "" and must not
+    # crash startup trying to parse "" as a port number.
+    model_config = SettingsConfigDict(
+        env_prefix="EOS_MCP_", env_file=".env", extra="ignore", env_ignore_empty=True
+    )
 
     console_host: str = Field(default="127.0.0.1")
     # Default to 9000 because Eos's own native console-control protocol is
