@@ -1,0 +1,54 @@
+{
+  "name": "standby-lx",
+  "displayName": "Standby LX",
+  "version": "0.1.0",
+  "description": "Natural-language programming for ETC Eos lighting consoles (Ion Xe, Element, Gio, Nomad) over OSC. Offline programming only: AI-built cues stay in a sandbox cue list until you explicitly promote them.",
+  "author": {
+    "name": "hufcat05",
+    "url": "https://github.com/hufcat05"
+  },
+  "homepage": "https://github.com/hufcat05/standby-lx",
+  "repository": "https://github.com/hufcat05/standby-lx",
+  "license": "MIT",
+  "keywords": [
+    "lighting",
+    "stage-lighting",
+    "theatre",
+    "theater",
+    "etc-eos",
+    "osc",
+    "mcp"
+  ],
+  "mcpServers": {
+    "standby-lx": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "--project",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "standby-lx"
+      ],
+      "env": {
+        "EOS_MCP_CONSOLE_HOST": "${user_config.console_host}",
+        "EOS_MCP_CONSOLE_PORT": "${user_config.console_port}"
+      }
+    }
+  },
+  "userConfig": {
+    "console_host": {
+      "type": "string",
+      "title": "Console IP address",
+      "description": "IP address of the Eos console on your lighting network. Leave as 127.0.0.1 to use ETCnomad on this computer.",
+      "default": "127.0.0.1"
+    },
+    "console_port": {
+      "type": "number",
+      "title": "Console OSC TCP port",
+      "description": "The OSC TCP port shown on the console under Setup > System Settings > Show Control > OSC. A real console is usually 3032; the ETCnomad setup in this project's docs uses 9000.",
+      "default": 9000,
+      "min": 1,
+      "max": 65535
+    }
+  }
+}

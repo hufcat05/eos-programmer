@@ -1,0 +1,2 @@
+# The one-command installer is fetched raw and piped to sh: it must be LF.
+*.sh text eol=lf

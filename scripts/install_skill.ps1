@@ -1,8 +1,8 @@
 <#
 .SYNOPSIS
-    Installs (or refreshes) the eos-mcp Claude skills under ~/.claude/skills/.
+    Installs (or refreshes) the standby-lx Claude skills under ~/.claude/skills/.
 .DESCRIPTION
-    Copies the skills from this repo's skill/ directory:
+    Copies the skills from this repo's skills/ directory:
       - eos-control : the natural-language console-programming workflow
       - eos-effects : the effects library (chases/rainbows/movement) reference
       - eos-syntax  : the Eos command-line / OSC syntax reference
@@ -13,7 +13,7 @@
 $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$skillsRoot = Join-Path $repoRoot "skill"
+$skillsRoot = Join-Path $repoRoot "skills"
 $dstRoot = Join-Path $env:USERPROFILE ".claude\skills"
 
 foreach ($name in @("eos-control", "eos-effects", "eos-syntax", "eos-onboard")) {

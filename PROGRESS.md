@@ -1,6 +1,6 @@
-# Eos MCP — Progress
+# Standby LX (formerly eos-mcp) — Progress
 
-Last updated: 2026-11-04
+Last updated: 2026-12-21
 
 ## Phase status
 
@@ -556,6 +556,67 @@ Nomad) plus the unsigned Nomad tests for venue config, magic-sheet import,
 and decimal groups; `scripts/acceptance.py` has never run on a real
 console; a proscenium venue has never been mapped; packaging is
 clone-and-venv (Phase 20/21 in PR #37's roadmap).
+
+## 2026-12-21 rename to Standby LX, plugin packaging, v0.1.0 (branch `chore/standby-lx-rename-and-plugin`)
+
+Owner directives 2026-12-21: rename the project, make install one command,
+cut v0.1.0, open the community's front door, and recruit testers at other
+venues.
+
+- **Renamed eos-mcp → Standby LX** (`standby-lx`). Reasons: the `eos-mcp`
+  name on PyPI belongs to an unrelated Arista network project, another
+  `eos-mcp` repo exists on GitHub, and the old name led with ETC's
+  trademark. The GitHub repo was renamed (the old address redirects).
+  **Deliberately NOT renamed**, to keep existing setups working: the
+  `eos_mcp` import package, the `EOS_MCP_` settings prefix, the
+  `~/.eos-mcp/` venue folder, the skill names (`eos-control` etc., which
+  describe the console they operate), and the `eos-mcp-stdio` /
+  `eos-mcp-http` commands (kept as aliases of the new `standby-lx` /
+  `standby-lx-http`). The dev skill keeps its directory name `eos-mcp-dev`.
+- **Plugin packaging (the old "Phase 20/21 packaging" item).** The repo is
+  now a Claude Code plugin and its own single-plugin marketplace:
+  `.claude-plugin/plugin.json` (MCP server declared inline, two user
+  options for console IP and OSC port), `.claude-plugin/marketplace.json`,
+  `skill/` moved to `skills/`. The server is launched with
+  `uv run --project ${CLAUDE_PLUGIN_ROOT} standby-lx`, so a user needs
+  Claude Code and uv and nothing else (uv fetches Python 3.12).
+  `scripts/install.sh` / `install.ps1` are the one-command installers.
+  The server is declared in plugin.json, NOT a root `.mcp.json`, because a
+  root `.mcp.json` would also load as a project-scoped server for anyone
+  developing in this repo (guarded by `tests/test_packaging.py`).
+- **Verified:** `claude plugin validate .` passes (two standing warnings
+  under `--strict`-style review: the dev `CLAUDE.md` at the plugin root,
+  which is not shipped context; that is intended). From a clean copy of the
+  tree, the exact plugin launch command started the server and answered
+  `initialize` + `tools/list` (51 tools) with empty console settings.
+  pytest: 540 passed, 2 skipped; ruff clean.
+  **NOT verified:** a real `claude plugin install` from GitHub on a second
+  machine, either installer script end to end, macOS/Linux, and how Claude
+  Code substitutes an unset plugin option (the server now treats an empty
+  setting as "use the default" in case it arrives empty).
+- **`.claude-plugin/icon.png` is a generated placeholder.** The plugin
+  directory fixes a listing's icon the first time it is submitted, so
+  replace it with a real one BEFORE submitting to Anthropic's directory.
+- **Onboarding:** the owner accepted the eos-onboard skill for this release
+  on the strength of what they have witnessed so far (2026-12-21). The
+  written checklist `docs/manual-tests/onboarding.md` has still not been
+  run step by step, and no second venue has been onboarded; recruiting
+  those venues is the point of `docs/test-at-your-venue.md`, the venue
+  report issue form, and the README's "Founding venues wanted" section.
+- **Community:** GitHub Discussions enabled; `CODE_OF_CONDUCT.md`,
+  `SECURITY.md`, issue forms (bug, venue report, probe run), `CHANGELOG.md`.
+- **Directory listings prepared:** `server.json` (official MCP Registry
+  manifest, PyPI package type), the registry's ownership marker in the
+  README, and `.github/workflows/publish.yml` (manual run from a release
+  tag: PyPI via trusted publishing, then the registry via GitHub OIDC; no
+  stored secrets). **The workflow has never run** — it needs the owner to
+  register a pending trusted publisher on PyPI first.
+- **Documented as coming, not built:** connecting from an API-based Claude
+  (an agent or app on the Claude API, no Claude Code). Own PR later.
+
+Still open before a second theater: the 2026-11-04 list above, minus
+packaging (closed by this entry) — the unsigned Nomad manual tests,
+`scripts/acceptance.py` on a real console, and a proscenium venue.
 
 ## Sub-task log
 

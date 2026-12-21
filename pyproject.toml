@@ -3,13 +3,14 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "eos-mcp"
+name = "standby-lx"
 version = "0.1.0"
-description = "Natural-language control of ETC Eos lighting consoles via MCP"
+description = "Standby LX: natural-language programming for ETC Eos lighting consoles via MCP (offline programming only)"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
 authors = [{ name = "hufcat05" }]
+keywords = ["mcp", "etc-eos", "osc", "stage-lighting", "theatre", "lighting-control"]
 dependencies = [
     # <2: the server is written against the 1.x FastMCP API; SDK 2.0 removes
     # mcp.server.fastmcp (migration is its own task, not a version bump)
@@ -37,7 +38,18 @@ dev = [
     "mypy>=1.10",
 ]
 
+[project.urls]
+Homepage = "https://github.com/hufcat05/standby-lx"
+Repository = "https://github.com/hufcat05/standby-lx"
+Issues = "https://github.com/hufcat05/standby-lx/issues"
+Changelog = "https://github.com/hufcat05/standby-lx/blob/main/CHANGELOG.md"
+
 [project.scripts]
+# `standby-lx` is the stdio server (what the Claude Code plugin launches).
+# The eos-mcp-* names are the pre-rename commands, kept so existing
+# registrations and docs keep working.
+standby-lx = "eos_mcp.transports.stdio_main:main"
+standby-lx-http = "eos_mcp.transports.http_main:main"
 eos-mcp-stdio = "eos_mcp.transports.stdio_main:main"
 eos-mcp-http = "eos_mcp.transports.http_main:main"
 

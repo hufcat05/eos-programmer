@@ -15,7 +15,7 @@ import yaml
 
 from eos_mcp.mcp_server import create_app
 
-SKILL_ROOT = Path(__file__).resolve().parent.parent / "skill"
+SKILL_ROOT = Path(__file__).resolve().parent.parent / "skills"
 
 # Tools the eos-control SKILL.md instructs Claude to call. Keep in sync with
 # the skill; the test asserts each exists in the live tool surface.

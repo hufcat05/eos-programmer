@@ -1,0 +1,57 @@
+name: Something went wrong
+description: The lights, the console, or the assistant did something you did not expect.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Plain language is fine. **Please leave out anything that identifies your venue's network** (IP addresses, Wi-Fi names) and do not attach show files that are not yours to share.
+  - type: textarea
+    id: said
+    attributes:
+      label: What you asked for
+      description: The words you typed or said, as close as you can remember.
+      placeholder: '"make the front wash a bit warmer"'
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What the lights did, and what the assistant told you it did. If those two disagree, say so; that is the most useful kind of report.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: dropdown
+    id: safety
+    attributes:
+      label: Did anything change in your real show that you did not approve?
+      description: A cue recorded or changed outside the sandbox list without you asking.
+      options:
+        - "No"
+        - "Yes"
+        - "Not sure"
+    validations:
+      required: true
+  - type: input
+    id: console
+    attributes:
+      label: Console and Eos software version
+      placeholder: "Ion Xe 20, Eos 3.2.10 (or: ETCnomad on Windows, 3.3.8)"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Standby LX version
+      placeholder: "0.1.0"
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Fixture types involved, the room's shape (proscenium, thrust, in the round), error text.

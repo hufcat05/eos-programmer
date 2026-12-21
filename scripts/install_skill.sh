@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Install (or refresh) the eos-mcp Claude skills under ~/.claude/skills/.
+# Install (or refresh) the standby-lx Claude skills under ~/.claude/skills/.
 #
-# Copies the skills from this repo's skill/ directory:
+# Copies the skills from this repo's skills/ directory:
 #   - eos-control : the natural-language console-programming workflow
 #   - eos-effects : the effects library (chases/rainbows/movement) reference
 #   - eos-syntax  : the Eos command-line / OSC syntax reference
@@ -13,7 +13,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 dst_root="${HOME}/.claude/skills"
 
 for name in eos-control eos-effects eos-syntax eos-onboard; do
-    src="${repo_root}/skill/${name}/SKILL.md"
+    src="${repo_root}/skills/${name}/SKILL.md"
     if [[ ! -f "$src" ]]; then
         echo "skill not found: $src" >&2
         exit 1

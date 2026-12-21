@@ -1,0 +1,78 @@
+name: Venue report
+description: You tried Standby LX at a theater (or on Nomad). Tell us how the first day went.
+labels: ["venue-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One report from one real room is worth more than any amount of guessing. You do not need to name your venue. **Leave out IP addresses and Wi-Fi names**, and do not attach show files that are not yours to share.
+  - type: dropdown
+    id: room
+    attributes:
+      label: Room shape
+      options:
+        - Proscenium
+        - Thrust
+        - In the round / arena
+        - Black box / flexible
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: console
+    attributes:
+      label: Console and Eos software version
+      placeholder: "Element 2, Eos 3.2.x"
+    validations:
+      required: true
+  - type: input
+    id: rig
+    attributes:
+      label: Rough rig
+      description: Approximate counts are fine.
+      placeholder: "about 60 dimmers, 12 LED pars, 4 movers, LED strips"
+  - type: dropdown
+    id: install
+    attributes:
+      label: Did the install work the first time?
+      options:
+        - "Yes"
+        - "Yes, after some fixing"
+        - "No"
+    validations:
+      required: true
+  - type: dropdown
+    id: onboard
+    attributes:
+      label: Did "help me set up my theater" get you to a working setup?
+      options:
+        - "Yes"
+        - "Partly"
+        - "No"
+        - "Did not try it"
+    validations:
+      required: true
+  - type: textarea
+    id: stuck
+    attributes:
+      label: Where you got stuck
+      description: The first place you had to stop and work something out. Include any error text.
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Anything it got wrong about your room or rig
+      description: Wrong lights for an area, left and right swapped, a fixture it did not understand, a house rule it ignored.
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked well
+  - type: dropdown
+    id: safety
+    attributes:
+      label: Did anything change in your real show that you did not approve?
+      options:
+        - "No"
+        - "Yes"
+        - "Not sure"
+    validations:
+      required: true
