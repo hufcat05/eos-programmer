@@ -1,8 +1,44 @@
-# eos-mcp
+# Standby LX
 
-Natural-language control of ETC Eos lighting consoles (Ion Xe, Element, Gio, Nomad) via a Python MCP server and a Claude skill.
+Natural-language programming for ETC Eos lighting consoles (Ion Xe, Element, Gio, Nomad): a Python MCP server and a set of Claude skills, installed as one Claude Code plugin.
+
+*"Standby LX 42"* is what a stage manager says before a light cue. Nothing happens until someone says *Go*. That is how this project works: what the assistant builds waits in a sandbox cue list, and it reaches your show only when you say so.
 
 **Programming-mode only.** This system is designed for offline programming sessions and previewing. It is not for live show playback.
+
+> Formerly **eos-mcp** (renamed 2026-12-21; the old GitHub address redirects here). The `eos-mcp-stdio` command, the `EOS_MCP_*` settings and the `~/.eos-mcp/` venue folder keep their names, so an existing setup keeps working.
+
+## Install (one command)
+
+You need [Claude Code](https://claude.com/claude-code) installed and signed in, on a laptop that is on the same network as the console.
+
+**macOS / Linux**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hufcat05/standby-lx/main/scripts/install.sh | sh
+```
+
+**Windows (PowerShell)**
+
+```pwsh
+irm https://raw.githubusercontent.com/hufcat05/standby-lx/main/scripts/install.ps1 | iex
+```
+
+The installer adds [uv](https://docs.astral.sh/uv/) if you do not have it (it runs the server and fetches the right Python for you), then installs the plugin. Read [`scripts/install.sh`](scripts/install.sh) or [`scripts/install.ps1`](scripts/install.ps1) first if you like; each is about forty lines.
+
+Already have uv? Then it is one Claude Code command:
+
+```
+/plugin install standby-lx --marketplace hufcat05/standby-lx
+```
+
+Then start Claude Code and say **"help me set up my theater."** Full walk-through, console settings and troubleshooting: [docs/install.md](docs/install.md).
+
+## Founding venues wanted
+
+This has run on ETCnomad and on one real console, in one in-the-round theater. It needs more rooms. If you have an Eos-family console and an afternoon when the stage is dark, [docs/test-at-your-venue.md](docs/test-at-your-venue.md) says what to try and what to send back. Skeptical of AI near your rig? You can help without using it at all: run one of the probe scripts on your console and post what it printed.
+
+Questions and ideas go in [Discussions](https://github.com/hufcat05/standby-lx/discussions).
 
 ## What it does
 
@@ -11,6 +47,10 @@ Natural-language control of ETC Eos lighting consoles (Ion Xe, Element, Gio, Nom
 - Lets you give natural-language commands like *"create a warm sunset wash in DSC that fades over 3 minutes"* and writes the resulting cue into a **sandbox cue list** (default 99). You explicitly promote vetted cues to your main list.
 - Builds and edits effects (chases, rainbows, color fades, movement) using Eos's built-in effect library (901–918) and custom effects over OSC.
 - Runs as a local stdio MCP server: **Claude Code on a laptop on the same network as the console** is the supported setup. (An HTTP + OAuth transport for remote/phone access exists but is parked — see `docs/install.md`.)
+
+### Coming later: an API-based Claude
+
+Today the only supported way in is Claude Code. Connecting Standby LX to an API-based Claude (your own agent or app built on the Claude API, with no Claude Code in the loop) is planned for a later release and is **not in v0.1.0**. The server is a standard MCP server, so nothing in the design blocks it; what is missing is a supported, tested path and its documentation.
 
 > **New to Eos?** See [`docs/eos-concepts.md`](docs/eos-concepts.md) for a developer-oriented primer on the domain (channels, cues, **tracking**, palettes, blind vs live, the sandbox model) — enough to work on this codebase without being a lighting designer.
 
@@ -35,8 +75,8 @@ to this software:
   "remember for this theater: …" and it saves the rule for every future
   session (a fresh setup is offered this the first time it connects).
 
-1. **[docs/install.md](docs/install.md)** — machine setup: install, register
-   the MCP server with Claude Code, install the skills.
+1. **Install** with the one command above ([docs/install.md](docs/install.md)
+   has the details and the console settings).
 2. **Say "help me set up my theater."** The **eos-onboard** skill guides
    the whole one-time commissioning conversationally: it discovers what
    your console already knows, asks you questions in plain language
@@ -49,9 +89,8 @@ to this software:
 
 ## Skills
 
-Four Claude skills ship in [`skill/`](skill/), installed with
-`scripts/install_skill.sh` (macOS/Linux) or `scripts/install_skill.ps1`
-(Windows):
+Four Claude skills ship in [`skills/`](skills/) and are installed by the
+plugin (they appear as `standby-lx:eos-control` and so on):
 
 - **eos-control** — the natural-language workflow: connect, understand the rig
   (areas + fixture capabilities), build/preview looks and scenes, and promote
@@ -69,8 +108,9 @@ Four Claude skills ship in [`skill/`](skill/), installed with
 ## Install & run against a real console
 
 See **[docs/install.md](docs/install.md)** for the live-theater setup (Claude
-Code + eos-mcp on one laptop on the console's network). The Quick start below
-is for local development on Windows + Nomad.
+Code + Standby LX on one laptop on the console's network). The Quick start below
+is for local development on Windows + Nomad, working from a clone of this repo
+instead of the installed plugin.
 
 ## Status
 
@@ -110,7 +150,7 @@ which is fine for programming/testing); it's your disposable virtual theater.
    auto-loads, is tuned to this rig.
 4. Run the stdio server:
    ```pwsh
-   eos-mcp-stdio
+   standby-lx
    ```
 5. Or run the tests:
    ```pwsh
@@ -124,21 +164,24 @@ clone it and pick up the work with the same context and discipline.
 
 ### Run the MCP and the skill together, locally
 
-1. **Install + run the MCP** as in the Quick start above (`eos-mcp-stdio`), with
+1. **Install + run the MCP** as in the Quick start above (`standby-lx`), with
    ETC Nomad providing a virtual console on `127.0.0.1:9000`.
 2. **Register the MCP with Claude Code** so the skill can call its tools:
    ```pwsh
-   claude mcp add eos-mcp -- eos-mcp-stdio
+   claude mcp add standby-lx -- standby-lx
    ```
-   (or point at the venv entry point directly). Confirm with `claude mcp list`.
+   (or point at the venv entry point directly; `eos-mcp-stdio` is the same
+   command under its old name). Confirm with `claude mcp list`. If you also
+   have the plugin installed, disable one of the two so the tools are not
+   registered twice.
 3. **The skills load automatically:**
    - The **development skill** (`.claude/skills/eos-mcp-dev/`) auto-loads
      whenever you run Claude Code *inside this repo* — it carries the
      architecture, the phased-TDD + pull-request workflow, the test-environment
      automation rules, and the "never assume over OSC" discipline. Read it (or
      just let it load) before changing code.
-   - The **product skills** (`skill/eos-control`, `skill/eos-effects`,
-     `skill/eos-syntax`) are what an end user installs to *operate a console*.
+   - The **product skills** (`skills/eos-control`, `skills/eos-effects`,
+     `skills/eos-syntax`) are what an end user installs to *operate a console*.
      To exercise them while developing, install with
      `scripts/install_skill.ps1` (Windows) / `scripts/install_skill.sh`
      (macOS/Linux), which copies them to `~/.claude/skills/`.
@@ -201,7 +244,7 @@ See the implementation plan in [`docs/`](docs/) and [PROGRESS.md](PROGRESS.md).
 
 MIT — see [LICENSE](LICENSE).
 
-eos-mcp is an independent open-source project. It is not affiliated with,
+Standby LX is an independent open-source project. It is not affiliated with,
 endorsed by, or supported by ETC (Electronic Theatre Controls, Inc.). "Eos",
 "Ion", "Gio", "Element", and "ETCnomad" are trademarks of ETC and are used
 here only to identify the consoles this software talks to.

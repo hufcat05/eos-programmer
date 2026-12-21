@@ -1,0 +1,44 @@
+name: Probe run from my console
+description: You ran one of the probe scripts on your console and have output to share. No AI involved.
+labels: ["probe-run"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        What a console really answers over OSC is the foundation this project stands on, and it differs between models and software versions. A probe run is a way to contribute without trusting an AI with your rig: the scripts in `scripts/probe_*.py` send a fixed set of OSC messages and print what comes back.
+
+        **Read a probe before you run it** (most only ask questions, but some set levels or record into a scratch area, and the opening comment says which), and run it only offline, on a saved show, never during a show. Remove IP addresses from the output before pasting.
+  - type: input
+    id: probe
+    attributes:
+      label: Which probe
+      placeholder: "scripts/probe_active_cue6.py"
+    validations:
+      required: true
+  - type: input
+    id: console
+    attributes:
+      label: Console and Eos software version
+      placeholder: "Gio @5, Eos 3.2.10"
+    validations:
+      required: true
+  - type: input
+    id: osc
+    attributes:
+      label: OSC settings
+      description: TCP port and whether "Use TCP SLIP" was checked.
+      placeholder: "TCP 3032, SLIP unchecked"
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: differs
+    attributes:
+      label: Does this differ from docs/eos-osc-findings.md?
+      description: If the findings document says one thing and your console did another, point at the section.

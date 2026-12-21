@@ -1,13 +1,13 @@
 # Install & run (live theater)
 
-How to get eos-mcp driving a real Eos console (Ion Xe / Gio / Element) from
-Claude Code. **The supported setup is one laptop**: Claude Code and eos-mcp
-run on a laptop that is on the same network as the console. Claude Code
-launches the MCP over stdio; the MCP reaches the board over OSC by its IP.
-Nothing is exposed, no tunnel, no open ports.
+How to get Standby LX driving a real Eos console (Ion Xe / Gio / Element)
+from Claude Code. **The supported setup is one laptop**: Claude Code and
+Standby LX run on a laptop that is on the same network as the console.
+Claude Code launches the server over stdio; the server reaches the board
+over OSC by its IP. Nothing is exposed, no tunnel, no open ports.
 
 ```
- laptop: Claude Code ──stdio──> eos-mcp-stdio ──OSC/TCP──> Eos console
+ laptop: Claude Code ──stdio──> standby-lx ──OSC/TCP──> Eos console
                       (same network as the console)
 ```
 
@@ -25,21 +25,44 @@ real board you use your own rig and the venue files onboarding creates.)
 
 ## 1. Prerequisites
 
-- Python 3.12+ and git on the laptop.
 - Claude Code installed (`claude` CLI) and signed in.
 - The console reachable on the network (know its IP — see step 3).
 
-## 2. Get the code & install
+You do **not** need to install Python or git. The installer adds
+[uv](https://docs.astral.sh/uv/), which fetches the right Python the first
+time the server starts.
+
+## 2. Install (one command)
+
+**macOS / Linux**
 
 ```bash
-git clone https://github.com/hufcat05/eos-mcp.git
-cd eos-mcp
-python3 -m venv .venv
-source .venv/bin/activate            # macOS/Linux
-# .venv\Scripts\Activate.ps1         # Windows PowerShell
-pip install -e ".[dev,http]"         # http extra is needed for the test suite
-pytest -q                            # sanity: everything passes
+curl -fsSL https://raw.githubusercontent.com/hufcat05/standby-lx/main/scripts/install.sh | sh
 ```
+
+**Windows (PowerShell)**
+
+```pwsh
+irm https://raw.githubusercontent.com/hufcat05/standby-lx/main/scripts/install.ps1 | iex
+```
+
+This installs uv if it is missing, adds this repository as a Claude Code
+plugin marketplace, and installs the **standby-lx** plugin: the MCP server
+and the four skills together. If you already have uv, the same thing from
+inside Claude Code is:
+
+```
+/plugin install standby-lx --marketplace hufcat05/standby-lx
+```
+
+The first time Claude Code starts the server, uv downloads Python and the
+server's dependencies. That takes a minute or so and needs the internet; if
+the tools are not there on the very first launch, wait and restart Claude
+Code once.
+
+**To update later:** `claude plugin marketplace update standby-lx`, then
+`claude plugin update standby-lx@standby-lx`, then restart Claude Code. Your
+venue files live in `~/.eos-mcp/`, outside the plugin, and survive updates.
 
 ## 3. Enable OSC on the console & find its IP
 
@@ -63,41 +86,47 @@ PC's IP; for a local dry run use `127.0.0.1`.
 > settings ride in the show file. If TCP connects but nothing replies, re-check
 > RX/TX here before suspecting anything else.
 
-## 4. Install the skills
+## 4. The skills
 
-Four skills ship in `skill/`: **eos-onboard** (one-time theater setup),
-**eos-control** (the everyday natural-language workflow), **eos-effects**
-(the chases/rainbows/movement reference), and **eos-syntax** (an Eos
-command-line reference). Install them into your Claude skills directory:
+Nothing to do: the plugin installed them. Four skills ship with it:
+**eos-onboard** (one-time theater setup), **eos-control** (the everyday
+natural-language workflow), **eos-effects** (the chases/rainbows/movement
+reference), and **eos-syntax** (an Eos command-line reference). In Claude
+Code they are listed as `standby-lx:eos-onboard` and so on; you do not need
+to type those names, just say what you want.
 
-```bash
-./scripts/install_skill.sh           # macOS/Linux
-# powershell -File scripts\install_skill.ps1     # Windows
-```
+## 5. Tell it where the console is (optional)
 
-This copies them to `~/.claude/skills/<name>/SKILL.md`. Re-run after
-updating the repo; restart Claude Code to pick up changes.
-
-## 5. Register the MCP with Claude Code
-
-```bash
-claude mcp add eos-mcp --scope user -- /ABS/PATH/eos-mcp/.venv/bin/eos-mcp-stdio
-```
-
-Use the **absolute path** to the `eos-mcp-stdio` console script inside the
-venv (`.venv\Scripts\eos-mcp-stdio.exe` on Windows). Confirm with
-`claude mcp list`.
-
-Optionally set defaults so you never have to say the address or port:
+You can simply say the address in conversation ("connect to the console at
+10.101.1.50 port 3032"). To save it so you never have to, set the plugin's
+two options, **Console IP address** and **Console OSC TCP port**: run
+`/plugin` in Claude Code, choose standby-lx, and configure it. From a
+terminal the same thing is:
 
 ```bash
-export EOS_MCP_CONSOLE_HOST=10.101.1.50   # the board's IP (omit for 127.0.0.1)
-export EOS_MCP_CONSOLE_PORT=3032          # the OSC TCP port from step 3 (default 9000)
+claude plugin install standby-lx@standby-lx --config console_host=10.101.1.50 --config console_port=3032
 ```
 
-(Windows PowerShell: `$env:EOS_MCP_CONSOLE_HOST = "10.101.1.50"`, etc. Put
-them in `~/.eos-mcp/.env` to make them permanent — see
-`config/server.env.example`.)
+Left alone, the defaults are `127.0.0.1` and `9000` (ETCnomad on the same
+computer, set up as in step 3).
+
+### Installing from a clone instead (developers)
+
+If you are changing the code, work from a clone and register that copy
+directly instead of using the plugin:
+
+```bash
+git clone https://github.com/hufcat05/standby-lx.git
+cd standby-lx
+uv venv && uv pip install -e ".[dev,http]"
+claude mcp add standby-lx --scope user -- /ABS/PATH/standby-lx/.venv/bin/standby-lx
+./scripts/install_skill.sh            # copies the skills to ~/.claude/skills/
+```
+
+(On Windows the script is `.venv\Scripts\standby-lx.exe` and the skill
+installer is `scripts\install_skill.ps1`.) `EOS_MCP_CONSOLE_HOST` and
+`EOS_MCP_CONSOLE_PORT` set the defaults in this mode; see
+`config/server.env.example`.
 
 ## 6. First run
 
@@ -143,17 +172,28 @@ test cues with `raw_command "Delete Cue 1 / 90 # #"`.
   off), or SLIP is checked when it shouldn't be. Fix at the desk, step 3.
 - **Connected but `load_show` finds nothing:** wrong board IP, or the console
   has no patch.
-- **Skill didn't load:** re-run the installer; check
-  `~/.claude/skills/eos-control/SKILL.md` exists; restart Claude Code.
+- **No Standby LX tools at all:** run `/mcp` in Claude Code and look at the
+  standby-lx server. On the very first launch uv may still be downloading
+  Python; wait a minute and restart Claude Code. If it says `uv` was not
+  found, open a new terminal (so the PATH change from the installer applies)
+  and start Claude Code from there.
+- **Skill didn't load:** run `/plugin` and check standby-lx is installed and
+  enabled; restart Claude Code.
 - **A new tool is "missing":** a long-lived stdio MCP keeps its startup tool
-  set — fully exit and relaunch Claude Code after updating the repo.
+  set — fully exit and relaunch Claude Code after updating the plugin.
 - **Colors look wrong / missing:** confirm the fixture is color-capable
   (`fixtures_with`); dimmers can't take color by design.
 
 ## Other transports (parked)
 
-A Streamable HTTP + OAuth transport (`eos-mcp-http`) and a Cloudflare Tunnel
-guide exist for remote or phone access (`docs/cloudflare-tunnel.md`,
-`docs/byod-plan.md`). They are built and smoke-tested but **not the
-supported path** — the project assumes Claude Code on a laptop beside the
-console.
+A Streamable HTTP + OAuth transport (`standby-lx-http`, also available under
+its old name `eos-mcp-http`) and a Cloudflare Tunnel guide exist for remote
+or phone access (`docs/cloudflare-tunnel.md`). They are built and
+smoke-tested but **not the supported path** — the project assumes Claude
+Code on a laptop beside the console.
+
+## Coming later: an API-based Claude
+
+Connecting Standby LX to an API-based Claude (your own agent or app on the
+Claude API, without Claude Code) is planned for a later release. It is not
+part of v0.1.0 and there is no supported way to do it yet.

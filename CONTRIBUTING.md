@@ -1,7 +1,15 @@
-# Contributing to eos-mcp
+# Contributing to standby-lx
 
 This project controls **real lighting hardware**, so the workflow is deliberate.
 Read this once; it'll save you (and the rig) trouble.
+
+## Not a programmer? You can still contribute
+
+A report from your venue is a contribution. See
+[docs/test-at-your-venue.md](docs/test-at-your-venue.md): try it on a dark
+stage and file a venue report, or run a probe script on your console and
+post what it printed. Everything below this section is for people changing
+the code.
 
 ## Before you write any code
 
@@ -23,8 +31,8 @@ Read these, in order:
 
 See the **README** "Quick start" (Windows + Nomad) and "Developing this project"
 sections: create the venv, `pip install -e ".[dev,http]"`, enable OSC on
-Nomad (RX **and** TX, TCP port 9000, no SLIP), run `eos-mcp-stdio`, and register
-it with Claude Code (`claude mcp add eos-mcp -- eos-mcp-stdio`).
+Nomad (RX **and** TX, TCP port 9000, no SLIP), run `standby-lx`, and register
+it with Claude Code (`claude mcp add standby-lx -- standby-lx`).
 
 ## The non-negotiable rules (full detail in the dev skill)
 
