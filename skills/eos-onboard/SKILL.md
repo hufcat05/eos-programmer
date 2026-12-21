@@ -1,6 +1,6 @@
 ---
 name: eos-onboard
-description: Commission a NEW theater on eos-mcp — the one-time guided setup that takes a freshly installed system and an unfamiliar venue to a complete local venue kit (area map with geometry, venue frame, tags, programming contexts, house rules) through conversation. Use when someone says they just installed this, wants to "set up my theater" / "onboard my venue" / "get this working at our space", or when a session finds a console with no venue files. For everyday look-building use eos-control instead. OFFLINE programming only — never during a live show.
+description: Commission a NEW theater on standby-lx — the one-time guided setup that takes a freshly installed system and an unfamiliar venue to a complete local venue kit (area map with geometry, venue frame, tags, programming contexts, house rules) through conversation. Use when someone says they just installed this, wants to "set up my theater" / "onboard my venue" / "get this working at our space", or when a session finds a console with no venue files. For everyday look-building use eos-control instead. OFFLINE programming only — never during a live show.
 ---
 
 # Commissioning a theater (one-time venue setup)

@@ -1,6 +1,6 @@
 ---
 name: eos-syntax
-description: ETC Eos Family lighting console (Ion Xe, Element, Gio, Nomad) command-line syntax — patching, groups, cues, channels, palettes, color, intensity, parts, labels. Use when the user is programming an Eos console, writing Eos CLI commands, sending OSC `/eos/newcmd` strings, or asking about Eos syntax. Also use when verifying eos-mcp tool calls against real Eos behavior. Distilled from the ETC Eos Family Console Programming Level 1 Essentials Workbook v3.2C.
+description: ETC Eos Family lighting console (Ion Xe, Element, Gio, Nomad) command-line syntax — patching, groups, cues, channels, palettes, color, intensity, parts, labels. Use when the user is programming an Eos console, writing Eos CLI commands, sending OSC `/eos/newcmd` strings, or asking about Eos syntax. Also use when verifying standby-lx tool calls against real Eos behavior. Distilled from the ETC Eos Family Console Programming Level 1 Essentials Workbook v3.2C.
 ---
 
 # ETC Eos command-line syntax cheatsheet
@@ -68,7 +68,7 @@ Examples:
 ### Patching a fixture type (multi-parameter device) — WORKS over OSC
 
 The command-line **`Type` keyword DOES assign a fixture profile** (verified
-live; an earlier note here wrongly said it was UI-only). Use the eos-mcp
+live; an earlier note here wrongly said it was UI-only). Use the standby-lx
 `patch_fixture` tool, or send this directly:
 
 ```
@@ -318,7 +318,7 @@ in the Patch display (/eos/key/patch ×2 over OSC):
   Chan <n> Position <X> / <Y> / <Z> #     ; slash-separated, e.g. Chan 10 Position 2 / 3 / 8 #
 ```
 
-Confirmed on readback (the `augment3d/position` chunk updates). Over eos-mcp there is no dedicated tool parameter yet — send it via `raw_command` after opening Patch.
+Confirmed on readback (the `augment3d/position` chunk updates). Over standby-lx there is no dedicated tool parameter yet — send it via `raw_command` after opening Patch.
 
 **Prerequisite:** fixtures only appear in the Augment3D scene if their patch profile is a `+3D` library entry. Generic dimmers don't render — see the `{Type}` / Fixture Editor section above for how to reassign a profile.
 
@@ -381,8 +381,8 @@ Control > OSC.
 Invoke this skill whenever:
 
 - The user is in the Eos console (or Nomad) and asks you to dictate the keys to press.
-- You're constructing an OSC `/eos/newcmd` string for the eos-mcp server.
-- A manual test for eos-mcp tells the user to type commands into the console — you must give correct syntax.
+- You're constructing an OSC `/eos/newcmd` string for the standby-lx server.
+- A manual test for standby-lx tells the user to type commands into the console — you must give correct syntax.
 - The user reports a syntax error and you need to figure out which keyword or operator is wrong.
 
 Always cross-check the syntax against the workbook the next time the

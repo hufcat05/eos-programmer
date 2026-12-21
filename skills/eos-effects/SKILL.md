@@ -1,6 +1,6 @@
 ---
 name: eos-effects
-description: Reference library of ETC Eos effects (chases, rainbows, color fades, movement like circles/ballyhoo, intensity ramps) and how to program them through eos-mcp. Use when a lighting request implies MOTION or CYCLING over time — "rainbow chase", "color cycle", "shimmer", "twinkle", "circle/ballyhoo on the movers", "pulse", "build a chase" — to choose the right effect and apply it to the right fixtures. Pairs with the eos-control skill.
+description: Reference library of ETC Eos effects (chases, rainbows, color fades, movement like circles/ballyhoo, intensity ramps) and how to program them through standby-lx. Use when a lighting request implies MOTION or CYCLING over time — "rainbow chase", "color cycle", "shimmer", "twinkle", "circle/ballyhoo on the movers", "pulse", "build a chase" — to choose the right effect and apply it to the right fixtures. Pairs with the eos-control skill.
 ---
 
 # Eos effects: the library and how to use them
@@ -9,9 +9,9 @@ When a request implies **change over time** (a chase, cycle, shimmer, pulse,
 movement), the right Eos primitive is an **Effect**, not a pile of cues. Eos
 ships a built-in effect library; you apply one to the right fixtures and
 record it as a cue. This skill is the knowledge for choosing well; the
-eos-mcp tools do the mechanics.
+standby-lx tools do the mechanics.
 
-## Workflow (with the eos-mcp tools)
+## Workflow (with the standby-lx tools)
 
 **ALWAYS TRY A BUILT-IN EFFECT FIRST.** Building/editing a custom effect over
 OSC works (see below) but is fiddly and time-consuming; the built-in library
