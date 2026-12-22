@@ -3,6 +3,16 @@
 Notable changes to Eos Programmer. Phase-by-phase development history is in
 [PROGRESS.md](PROGRESS.md).
 
+## 0.1.2 — 2026-12-22
+
+**The project has its icon.** The owner's artwork (a robot under three
+stage-light beams) replaces the generated placeholder. Nothing else changed.
+
+- `assets/icon.svg` is the source; `assets/icon.png` and the plugin icon
+  `.claude-plugin/icon.png` are 512 px renders of it.
+- `assets/social-preview.png` is a 1280 x 640 card for link previews.
+- The README shows the icon at the top.
+
 ## 0.1.1 — 2026-12-22
 
 **Renamed to Eos Programmer** (`eos-programmer`). The project shipped v0.1.0

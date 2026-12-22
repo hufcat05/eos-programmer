@@ -1,3 +1,3 @@
 """eos-programmer: natural-language control of ETC Eos lighting consoles via MCP."""
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"

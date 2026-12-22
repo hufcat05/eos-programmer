@@ -7,12 +7,19 @@
     "url": "https://github.com/hufcat05/eos-programmer",
     "source": "github"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/hufcat05/eos-programmer/main/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "eos-programmer",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "transport": {
         "type": "stdio"
       },
