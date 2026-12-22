@@ -10,7 +10,7 @@ OSC and that Augment3D XYZ positions round-trip when present.
 - Nomad on Windows running with OSC RX TCP 9000, OSC TX enabled,
   OSC 1.0 framing (per phase-01 doc).
 - A blank show open in Nomad: `File > New`.
-- The Python venv at `eos-mcp\.venv\` is set up and the project is
+- The Python venv at `eos-programmer\.venv\` is set up and the project is
   installed editable (`pip install -e ".[dev,script]"`).
 - The `eos-syntax` Claude skill installed so Claude can help you with
   console keystrokes if anything misbehaves:
@@ -26,7 +26,7 @@ The patching and group recording for this phase are driven entirely by
 an OSC script — no command-line typing required.
 
 ```pwsh
-cd C:\path\to\eos-mcp
+cd C:\path\to\eos-programmer
 .\.venv\Scripts\python.exe -m scripts.setup_phase2_patch
 ```
 

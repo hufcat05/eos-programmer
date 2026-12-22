@@ -1,4 +1,4 @@
-# Eos MCP + Claude Skill — Implementation Plan
+# Eos Programmer + Claude Skill — Implementation Plan
 
 ## Context
 
@@ -34,15 +34,15 @@ Programming-mode only — never used during a live show, but full control (inclu
 - **Cue mutations:** `/eos/newcmd "<command-line text> Enter"` builder, not low-level setters. Color via command-line `Hue <h> Saturation <s>` as its own command (cross-fixture; `/eos/colorhs` is a no-op on 3.3.8 — see findings). Augment3D XYZ from `/eos/get/patch/<chan>/<part>`.
 - **Show data sources (all three, complementary):** Live OSC `/eos/get/*`, USITT `.asc` parser (pylux-derived; magic sheets are not present in ASCII export), and user-authored YAML area map. Resolution order for spatial: **YAML > Augment3D XYZ > focus-palette name inference**. Magic sheet shape geometry is *not* available via OSC or ASCII; it comes from the console's magic-sheet **XML export** (`import_magic_sheet`, 2026-08-01).
 - **Cue strategy:** sandbox list (default 99). Explicit `promote_sandbox_cues` tool merges into main with `Copy_To`.
-- **Deployment (owner decision 2026-11-04):** Claude Code + eos-mcp on one laptop on the console's network, stdio transport. The Streamable HTTP + OAuth 2.1/PKCE transport (built for Claude.ai/phone via Cloudflare Tunnel; Claude.ai's cloud makes the inbound call, so pure-LAN can't serve it) stays **parked**.
+- **Deployment (owner decision 2026-11-04):** Claude Code + eos-programmer on one laptop on the console's network, stdio transport. The Streamable HTTP + OAuth 2.1/PKCE transport (built for Claude.ai/phone via Cloudflare Tunnel; Claude.ai's cloud makes the inbound call, so pure-LAN can't serve it) stays **parked**.
 - **Skill packaging:** project-local under `skill/SKILL.md` plus install instructions for `~/.claude/skills/` and Claude.ai connector.
 
 ## Repo layout
 
-Repo root: `eos-mcp/`
+Repo root: `eos-programmer/`
 
 ```
-eos-mcp/
+eos-programmer/
 ├── pyproject.toml                # pins mcp>=1.27, python-osc, pdfplumber, pydantic, anyio, pyyaml
 ├── README.md
 ├── .python-version               # 3.12
@@ -92,7 +92,7 @@ eos-mcp/
 - **`eos_fixture.py`** — given `Channel` + desired params, emit `/eos/chan/<n>/param/<name>` or command-line fallback.
 - **`script_parse.py`** — `pdfplumber` for PDF, regex for MD/text. Returns `Scene(id, label, beats=[Beat(text, time_hint, area_hints, mood)])`.
 - **`cue_planner.py`** — deterministic Scene[]→CuePlan transform (no LLM in this module; LLM calls it with structured args).
-- **`mcp_server.py`** — `FastMCP("eos-mcp")`. Holds `EosClient`, `ShowLoader`, `AreaMap`, `Sandbox` singletons.
+- **`mcp_server.py`** — `FastMCP("eos-programmer")`. Holds `EosClient`, `ShowLoader`, `AreaMap`, `Sandbox` singletons.
 - **`transports/stdio_main.py`** — `app.run(transport="stdio")`.
 - **`transports/http_main.py`** — `app.run(transport="streamable-http", host, port)` with `auth=BearerAuthProvider(...)`.
 - **`auth.py`** — OAuth 2.1 + PKCE provider, JWT signed with persisted RSA key in `~/.eos-mcp/keys/`.
@@ -185,13 +185,13 @@ When OSC cannot do something the test needs (UI-only operations: Augment3D place
 
 ## GitHub & status tracking
 
-- **Repo:** private, name `eos-mcp`, under the user's default GitHub account.
-- **Created at start of Phase 1** via `gh repo create <user>/eos-mcp --private --source . --remote origin --push` after the initial scaffolding commit.
+- **Repo:** began private under the name `eos-mcp`; public since 2026-12-11 and named `eos-programmer` since 2026-12-22.
+- **Created at start of Phase 1** via `gh repo create <user>/<repo> --private --source . --remote origin --push` after the initial scaffolding commit.
 - **Commit cadence:** after every meaningful sub-task — new module, passing test suite, doc added, etc. Conventional-style messages (`feat:`, `test:`, `docs:`, `fix:`, `chore:`). Push to `origin/main` at each commit during dev, or batch within a sub-task.
 - **PROGRESS.md** lives at repo root. Format:
 
 ```markdown
-# Eos MCP — Progress
+# Eos Programmer — Progress
 
 Last updated: YYYY-MM-DD
 
@@ -220,7 +220,7 @@ This file is the single source of truth for "where are we" across sessions.
 
 Each phase is independently testable on Windows + Nomad. Stop after any phase with a usable product. **Every phase must pass the quality gate above before the next begins.**
 
-**Phase 0 — Bootstrap.** Create `eos-mcp/`, `pyproject.toml`, `.gitignore`, `README.md`, initial `PROGRESS.md`, `git init`, initial commit, then `gh repo create <user>/eos-mcp --private --source . --remote origin --push`. **Verify:** repo visible on GitHub, `git remote -v` shows `origin`, `gh repo view` works.
+**Phase 0 — Bootstrap.** Create `eos-programmer/`, `pyproject.toml`, `.gitignore`, `README.md`, initial `PROGRESS.md`, `git init`, initial commit, then `gh repo create <user>/<repo> --private --source . --remote origin --push`. **Verify:** repo visible on GitHub, `git remote -v` shows `origin`, `gh repo view` works.
 
 1. **Skeleton + OSC connect.** ✅ **Signed off 2026-06-05.** `EosClient`, `connect_console`, `probe_capabilities`, stdio entry. Unit tests for `EosClient` reply matcher with mocked TCP. Functional test against Nomad loopback. Manual doc: walk through Nomad OSC enablement + Claude Code stdio connect. **Verify:** Nomad on `127.0.0.1:9000`, OSC 1.0 framing (NOT 3032, which Eos's native protocol holds); `connect_console` returns version banner. *Setup automation:* N/A (one-time Nomad OSC configuration; user does it once and keeps it).
 2. **Patch + groups read.** ✅ **Signed off 2026-06-05.** `eos_show.load_live`, `show://patch`, `show://groups`, `list_channels`, `list_groups`, `query_patch`. **Verify:** Nomad patch + groups round-trip (9 channels, 3 groups, labels and channel-lists correct). *Setup automation:* `scripts/setup_phase2_patch.py` issues `/eos/newcmd` patch commands for chans 1–4, 5, 10–12, 20 + records groups 1/5/9. **Augment3D XYZ moved to stretch goal** (see below) — its profile-assignment + 3D-placement UX is too painful to gate a phase on; the XYZ *parser* is covered by unit tests so the code path is verified.

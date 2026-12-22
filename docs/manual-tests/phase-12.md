@@ -27,12 +27,12 @@ pwsh scripts/install_skill.ps1
 ## 2. Register the MCP (stdio) and start a session
 
 ```pwsh
-claude mcp add eos-mcp --scope user -- <abs path>\.venv\Scripts\eos-mcp-stdio.exe
+claude mcp add eos-programmer --scope user -- <abs path>\.venv\Scripts\eos-mcp-stdio.exe
 ```
 
 (macOS: `.../.venv/bin/eos-mcp-stdio`.)
 
-- [ ] **2.1** A new Claude Code session shows `eos-mcp` connected in `/mcp`,
+- [ ] **2.1** A new Claude Code session shows `eos-programmer` connected in `/mcp`,
        and the **eos-control** / **eos-syntax** skills are available.
 
 ## 3. Skill-driven dry run (talk to it like you would in the theater)

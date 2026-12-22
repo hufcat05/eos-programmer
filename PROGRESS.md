@@ -642,6 +642,18 @@ operates the console for a designer, which is the role this fills.
   Windows, and the server starting from the installed plugin folder.
   Still not verified: the installer scripts end to end, macOS/Linux.
 
+## 2026-12-22 on-brand sweep (branch `chore/on-brand-sweep`)
+
+Owner directive: every artifact should carry the current name. Swept the
+tree for product-name uses of `eos-mcp` / "Eos MCP" / "Standby LX" outside
+the history sections: manual-test docs, the tunnel guide, the
+implementation plan, the area-map schema id/title, the test-theater show
+title, two script banners, and the changelog. Added `glama.json` so the
+Glama listing can be re-claimed against the renamed repo. Left as written:
+this file's dated history entries, and the compatibility names listed in
+the 2026-12-21 entry. Git commit messages and merged PR titles that say
+"Standby LX" are permanent history and were not rewritten.
+
 ## Sub-task log
 
 <!-- one line per commit: YYYY-MM-DD <short-sha> <conventional-msg> -->

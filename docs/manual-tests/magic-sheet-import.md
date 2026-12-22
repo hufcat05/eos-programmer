@@ -4,7 +4,7 @@ Covers BOTH the one-time fixture capture (steps 1–2, done once by a
 developer) and the conversational verification (step 3).
 
 **Pre-flight:** Nomad with the bundled test rig, OSC RX+TX on (TCP 9000,
-1.0 framing). Restart the eos-mcp stdio server if it predates this change.
+1.0 framing). Restart the eos-programmer stdio server if it predates this change.
 
 ## 1. Automated setup
 

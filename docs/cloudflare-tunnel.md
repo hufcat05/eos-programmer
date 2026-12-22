@@ -99,14 +99,14 @@ end-to-end test; the URL changes every run, so it's not for permanent use.
 
 ```bash
 cloudflared tunnel login                       # authorize a domain in your CF account
-cloudflared tunnel create eos-mcp              # creates a tunnel + credentials file
-cloudflared tunnel route dns eos-mcp eos.example.com
+cloudflared tunnel create eos-programmer              # creates a tunnel + credentials file
+cloudflared tunnel route dns eos-programmer eos.example.com
 ```
 
 Create `~/.cloudflared/config.yml`:
 
 ```yaml
-tunnel: eos-mcp
+tunnel: eos-programmer
 credentials-file: /Users/<you>/.cloudflared/<tunnel-id>.json
 ingress:
   - hostname: eos.example.com
@@ -117,7 +117,7 @@ ingress:
 Run it (and install as a service so it survives reboots):
 
 ```bash
-cloudflared tunnel run eos-mcp
+cloudflared tunnel run eos-programmer
 # persistent: sudo cloudflared service install
 ```
 

@@ -38,7 +38,7 @@ assignment), so this step is manual.
 ## 2. Parse the export from the smoke script
 
 ```pwsh
-cd C:\path\to\eos-mcp
+cd C:\path\to\eos-programmer
 .\.venv\Scripts\python.exe -m scripts.smoke_phase3 "C:\Users\you\OneDrive\Desktop\phase3.asc"
 ```
 
@@ -94,7 +94,7 @@ The exported show has no cues, so we verify cue parsing against the
 bundled hand-built fixture. Ask Claude:
 
 > Call `load_show` with `ascii_path` set to
-> `C:\path\to\eos-mcp\tests\fixtures\sample_with_cues.asc`,
+> `C:\path\to\eos-programmer\tests\fixtures\sample_with_cues.asc`,
 > then read the `show://cues` resource.
 
 - [ ] **5.1** `load_show` returns `cues: 3`.

@@ -5,7 +5,7 @@ parent group. The loader used to silently drop every one of them; this
 verifies they now load, list, and resolve like any other group.
 
 **Pre-flight:** Nomad running with the bundled test rig, OSC RX+TX on
-(TCP 9000, OSC 1.0 framing). The eos-mcp server registered with Claude
+(TCP 9000, OSC 1.0 framing). The eos-programmer server registered with Claude
 Code (restart the stdio server if it predates this change — a long-lived
 process keeps its old code).
 

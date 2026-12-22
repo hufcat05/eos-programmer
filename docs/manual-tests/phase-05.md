@@ -36,7 +36,7 @@ Expected rig: chans 1-4 dimmers, 5 RGB LED (Lustr DSC), 10-12 movers
 ## 2. Record area-named palettes on the movers (automated over OSC)
 
 ```pwsh
-cd C:\path\to\eos-mcp
+cd C:\path\to\eos-programmer
 .\.venv\Scripts\python.exe -m scripts.setup_phase5_palettes
 ```
 
@@ -57,7 +57,7 @@ cd C:\path\to\eos-mcp
 
 ## 4. Drive it from Claude Code (full chain)
 
-**Restart Claude Code first** so the eos-mcp server reloads the Phase 5
+**Restart Claude Code first** so the eos-programmer server reloads the Phase 5
 code (palette tools). Then ask:
 
 > Connect to the console at 127.0.0.1 port 9000, run `load_show`, then

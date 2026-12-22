@@ -7,7 +7,7 @@ OFFERED this setup (nothing to copy — the conversation writes the file).
 This test verifies the whole loop: cold start, capture, persistence
 across a restart, priority over a generality, and removal.
 
-**Pre-flight:** Nomad running, OSC RX+TX on (TCP 9000). eos-mcp
+**Pre-flight:** Nomad running, OSC RX+TX on (TCP 9000). eos-programmer
 registered with Claude Code — **restart the stdio server** (new tool +
 connect-result field). Check the current guidance state and stash any
 real file so the test starts fresh:

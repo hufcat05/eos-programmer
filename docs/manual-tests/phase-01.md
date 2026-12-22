@@ -7,7 +7,7 @@ feedback** at the bottom.
 
 **Time required:** ~15 minutes.
 **Prerequisites:** ETC Nomad installed on Windows; Python 3.12 venv set up in
-`C:\path\to\eos-mcp\.venv` with `pip install -e ".[dev]"` already
+`C:\path\to\eos-programmer\.venv` with `pip install -e ".[dev]"` already
 done.
 
 ---
@@ -81,7 +81,7 @@ asyncio.run(main())
 Run from PowerShell:
 
 ```pwsh
-cd C:\path\to\eos-mcp
+cd C:\path\to\eos-programmer
 .\.venv\Scripts\python.exe -m scripts.smoke_phase1
 ```
 
@@ -113,8 +113,8 @@ end up at the wrong nesting level and Claude silently ignores them).
        Claude Code session, not just this directory. From PowerShell:
 
 ```pwsh
-claude mcp add eos-mcp --scope user `
-  "C:\path\to\eos-mcp\.venv\Scripts\eos-mcp-stdio.exe"
+claude mcp add eos-programmer --scope user `
+  "C:\path\to\eos-programmer\.venv\Scripts\eos-mcp-stdio.exe"
 ```
 
 (We point at the installed `eos-mcp-stdio.exe` launcher instead of
@@ -125,16 +125,16 @@ Claude's CLI eating the `-m` flag as one of its own options.)
 
 ```pwsh
 claude mcp list
-claude mcp get eos-mcp
+claude mcp get eos-programmer
 ```
 
-Expected: `eos-mcp` appears in the list with `✓ Connected`, and `get`
+Expected: `eos-programmer` appears in the list with `✓ Connected`, and `get`
 reports `Scope: User config` and `Status: ✓ Connected`.
 
 - [ ] **4.3** Start a fresh Claude Code session in any directory. Run
-       `/mcp` and confirm `eos-mcp` is listed and connected.
+       `/mcp` and confirm `eos-programmer` is listed and connected.
 
-To remove it later: `claude mcp remove eos-mcp -s user`.
+To remove it later: `claude mcp remove eos-programmer -s user`.
 
 ## 5. Drive the tools from Claude
 

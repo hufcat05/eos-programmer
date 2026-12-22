@@ -8,7 +8,7 @@ stuck" gets their screen back, without jargon, and the assistant is honest
 about what it can and cannot confirm over OSC.
 
 **Pre-flight:** Nomad running with the bundled test rig, OSC RX+TX on
-(TCP 9000, OSC 1.0 framing). The eos-mcp server registered with Claude
+(TCP 9000, OSC 1.0 framing). The eos-programmer server registered with Claude
 Code — **restart the stdio server** if it predates this change (a
 long-lived process keeps its old tool set).
 

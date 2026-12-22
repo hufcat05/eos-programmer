@@ -1,6 +1,6 @@
 # Changelog
 
-Notable changes to Standby LX. Phase-by-phase development history is in
+Notable changes to Eos Programmer. Phase-by-phase development history is in
 [PROGRESS.md](PROGRESS.md).
 
 ## 0.1.1 — 2026-12-22
@@ -22,8 +22,8 @@ project's own name. Nothing else changed.
 
 ## 0.1.0 — 2026-12-21
 
-First tagged release, and the first under the name **Standby LX** (the
-project was called eos-mcp until this release).
+First tagged release. It shipped under the interim name Standby LX; the
+project was called eos-mcp before that and is Eos Programmer from 0.1.1.
 
 ### What is in it
 
@@ -47,10 +47,12 @@ project was called eos-mcp until this release).
 - **One-command install.** The repository is now a Claude Code plugin and its
   own plugin marketplace. `scripts/install.sh` and `scripts/install.ps1`
   install uv if needed and then the plugin; with uv already present,
-  `/plugin install standby-lx --marketplace hufcat05/standby-lx` is enough.
+  one `/plugin install` command is enough (see the README for the current
+  command).
   No clone, no virtual environment, no separate skill install.
 - **Plugin settings** for the console's IP address and OSC TCP port.
-- **Renamed to Standby LX.** New commands `standby-lx` and `standby-lx-http`.
+- **Renamed** away from eos-mcp, with new console commands (superseded by
+  the 0.1.1 names above).
 - An empty `EOS_MCP_*` setting now means "use the default" instead of a
   startup error.
 - Community files: code of conduct, security policy, issue forms for bug

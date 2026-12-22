@@ -1,4 +1,4 @@
-# Eos MCP area map — maps named stage regions to channels/groups.
+# Eos Programmer area map — maps named stage regions to channels/groups.
 #
 # This is the authoritative source for spatial language. When you say
 # "warm wash in DSC", the MCP looks up "DSC" here to learn which channels

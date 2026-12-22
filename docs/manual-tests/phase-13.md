@@ -1,6 +1,6 @@
 # Phase 13 — Real-board acceptance test (the live theater test)
 
-The real thing: eos-mcp driving your actual Ion Xe. The goal is twofold —
+The real thing: eos-programmer driving your actual Ion Xe. The goal is twofold —
 prove the natural-language workflow works on the real rig, and prove the
 **safety boundary** (nothing touches the show until you promote) holds on
 hardware, not just Nomad.

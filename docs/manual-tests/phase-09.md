@@ -16,7 +16,7 @@ until you promote.
 ## 1. Setup + smoke
 
 ```pwsh
-cd C:\path\to\eos-mcp
+cd C:\path\to\eos-programmer
 .\.venv\Scripts\python.exe -m scripts.setup_phase9
 .\.venv\Scripts\python.exe -m scripts.smoke_phase9
 ```
