@@ -12,7 +12,7 @@ list (99)**, previewed, and only reach the main show via an explicit
 ## 1. Full lifecycle via the smoke script
 
 ```pwsh
-cd C:\path\to\eos-mcp
+cd C:\path\to\eos-programmer
 .\.venv\Scripts\python.exe -m scripts.smoke_phase8
 ```
 
@@ -33,7 +33,7 @@ scratch main-list range (1/90-91), then **cleans everything up**.
 > `docs/eos-osc-findings.md`), so you no longer have to be in Live first;
 > expect the console to jump to the Live display when these tools run.
 
-**Restart Claude Code** so the eos-mcp server loads the Phase 8 tools.
+**Restart Claude Code** so the eos-programmer server loads the Phase 8 tools.
 Then ask:
 
 > Connect to 127.0.0.1:9000. Set channels 10-13 to red at full, then

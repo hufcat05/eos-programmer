@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/hufcat05/eos-mcp/area_map.schema.json",
-  "title": "Eos MCP Area Map",
+  "$id": "https://github.com/hufcat05/eos-programmer/area_map.schema.json",
+  "title": "Eos Programmer Area Map",
   "description": "User-authored map of named stage areas to the channels and groups that light them.",
   "type": "object",
   "additionalProperties": false,

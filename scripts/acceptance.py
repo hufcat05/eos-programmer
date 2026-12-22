@@ -53,7 +53,7 @@ async def main() -> None:
     port = int(os.environ.get("EOS_PORT", "9000"))
     app = create_app()
 
-    print(f"=== eos-mcp acceptance — console {host}:{port}, "
+    print(f"=== eos-programmer acceptance — console {host}:{port}, "
           f"show list {SHOW_LIST} (protected), scratch list {SCRATCH_LIST} ===\n")
 
     print("connect + load")

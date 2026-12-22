@@ -1,4 +1,4 @@
-r"""Discover what eos-mcp can do with EFFECTS over OSC (before building a
+r"""Discover what eos-programmer can do with EFFECTS over OSC (before building a
 chase/effect tool). Queries the effects list, then tests applying + recording
 + firing an effect on the strips, reading back to see if it actually runs.
 

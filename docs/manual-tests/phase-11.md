@@ -71,7 +71,7 @@ claude mcp add eos-remote --transport http https://<host>/mcp \
   --header "Authorization: Bearer <secret 1>"
 ```
 
-- [ ] **3.1** A new Claude Code session lists the eos-mcp tools from the
+- [ ] **3.1** A new Claude Code session lists the eos-programmer tools from the
        remote server (`/mcp` shows it connected).
 - [ ] **3.2** `connect_console` + `list_channels` work against the theater
        console through the tunnel (run this part where a console/Nomad is
@@ -84,7 +84,7 @@ URL `https://<host>/mcp`.
 
 - [ ] **4.1** Claude.ai registers and opens **your approval page**; entering
        `<secret 2>` completes the connection (a wrong password is rejected).
-- [ ] **4.2** The eos-mcp tools appear in the app and a simple request
+- [ ] **4.2** The eos-programmer tools appear in the app and a simple request
        (e.g. "connect to the console and list areas") works.
 - [ ] **4.3** Deleting `~/.eos-mcp/oauth_store.json` and reloading forces the
        app to re-approve (tokens were revoked).

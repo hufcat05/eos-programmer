@@ -5,7 +5,7 @@ plan orientation, edges, vantages), the tools serve it to the assistant,
 and `update_area_map` preserves it across rewrites. This verifies all
 three conversationally.
 
-**Pre-flight:** restart the eos-mcp stdio server (long-lived processes
+**Pre-flight:** restart the eos-programmer stdio server (long-lived processes
 keep old code). Console optional — only step 2.3 needs a loaded show, and
 none of this fires anything on stage.
 

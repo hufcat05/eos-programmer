@@ -29,7 +29,7 @@ console connected, but it isn't needed.)
 ## 2. Smoke-test the resolver (no console)
 
 ```pwsh
-cd C:\path\to\eos-mcp
+cd C:\path\to\eos-programmer
 .\.venv\Scripts\python.exe -m scripts.smoke_phase4
 ```
 
@@ -47,9 +47,9 @@ cd C:\path\to\eos-mcp
 Start a Claude Code session and ask:
 
 > Load the show from
-> `C:\path\to\eos-mcp\tests\fixtures\nomad_export.asc`,
+> `C:\path\to\eos-programmer\tests\fixtures\nomad_export.asc`,
 > then load the area map from
-> `C:\path\to\eos-mcp\config\area_map.example.yaml`.
+> `C:\path\to\eos-programmer\config\area_map.example.yaml`.
 > Then call `list_areas`, `resolve_area` for "USR" and for the alias
 > "up right", and `list_channels` with area "E3".
 

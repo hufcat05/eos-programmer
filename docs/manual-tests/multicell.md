@@ -8,7 +8,7 @@ test verifies the conversational promise on the exact confusion that
 surfaced at the real venue.
 
 **Pre-flight:** Nomad running with the bundled test rig, OSC RX+TX on
-(TCP 9000, OSC 1.0 framing). The eos-mcp server registered with Claude
+(TCP 9000, OSC 1.0 framing). The eos-programmer server registered with Claude
 Code — **restart the stdio server** if it predates this change.
 
 ## 1. Automated setup + smoke

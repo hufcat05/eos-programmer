@@ -20,7 +20,7 @@ area X?" — the knowledge layer the natural-language scene work needs.
 ## 1. Capabilities from a live load (heuristic)
 
 ```pwsh
-cd C:\path\to\eos-mcp
+cd C:\path\to\eos-programmer
 .\.venv\Scripts\python.exe -m scripts.smoke_phase6
 ```
 
@@ -49,7 +49,7 @@ the fixture actually has), not a heuristic.
 
 ## 3. Reason about the rig from Claude Code
 
-**Restart Claude Code** so the eos-mcp server reloads the Phase 6 tools.
+**Restart Claude Code** so the eos-programmer server reloads the Phase 6 tools.
 Then ask:
 
 > Connect to 127.0.0.1 port 9000, load the show, then call

@@ -15,7 +15,7 @@ capability awareness (warns when a fixture can't do a requested param).
 ## 1. Intensity, color, focus from the smoke script
 
 ```pwsh
-cd C:\path\to\eos-mcp
+cd C:\path\to\eos-programmer
 .\.venv\Scripts\python.exe -m scripts.smoke_phase7
 ```
 
