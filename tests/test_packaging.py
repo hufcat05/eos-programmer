@@ -126,3 +126,14 @@ def test_registry_manifest_matches_the_package() -> None:
     for var in package["environmentVariables"]:
         field = var["name"].removeprefix("EOS_MCP_").lower()
         assert field in EosSettings.model_fields, var["name"]
+
+
+def test_plugin_icon_is_the_brand_artwork() -> None:
+    """The plugin icon is a 512 px PNG render of assets/icon.svg, kept in step."""
+    plugin_icon = (ROOT / ".claude-plugin" / "icon.png").read_bytes()
+    assert (ROOT / "assets" / "icon.svg").is_file()
+    assert plugin_icon == (ROOT / "assets" / "icon.png").read_bytes()
+    assert plugin_icon[:8] == b"\x89PNG\r\n\x1a\n"
+    width = int.from_bytes(plugin_icon[16:20], "big")
+    height = int.from_bytes(plugin_icon[20:24], "big")
+    assert (width, height) == (512, 512)

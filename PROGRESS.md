@@ -594,9 +594,9 @@ venues.
   machine, either installer script end to end, macOS/Linux, and how Claude
   Code substitutes an unset plugin option (the server now treats an empty
   setting as "use the default" in case it arrives empty).
-- **`.claude-plugin/icon.png` is a generated placeholder.** The plugin
-  directory fixes a listing's icon the first time it is submitted, so
-  replace it with a real one BEFORE submitting to Anthropic's directory.
+- **`.claude-plugin/icon.png` was a generated placeholder** in this
+  release. Replaced by the owner's artwork on 2026-12-22 (see the brand
+  icon entry below).
 - **Onboarding:** the owner accepted the eos-onboard skill for this release
   on the strength of what they have witnessed so far (2026-12-21). The
   written checklist `docs/manual-tests/onboarding.md` has still not been
@@ -653,6 +653,17 @@ Glama listing can be re-claimed against the renamed repo. Left as written:
 this file's dated history entries, and the compatibility names listed in
 the 2026-12-21 entry. Git commit messages and merged PR titles that say
 "Standby LX" are permanent history and were not rewritten.
+
+## 2026-12-22 brand icon, v0.1.2 (branch `chore/brand-icon`)
+
+The owner supplied `assets/icon.svg` (a robot under three stage-light
+beams) and asked for it everywhere. It replaces the placeholder plugin
+icon. `assets/icon.png` and `.claude-plugin/icon.png` are 512 px renders
+made with headless Chrome (the SVG uses blend modes and filters that
+simpler converters get wrong); `assets/social-preview.png` is a 1280 x 640
+link-preview card. The README shows the icon. Version 0.1.2 so installed
+plugins pick the icon up. **Not done from here:** GitHub's social preview
+image can only be uploaded in the repo's web settings.
 
 ## Sub-task log
 

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/hufcat05/eos-programmer/main/assets/icon.png" alt="Eos Programmer icon: a friendly robot standing in three colored stage-light beams under a lighting truss" width="160">
+</p>
+
 # Eos Programmer
 
 Natural-language programming for ETC Eos lighting consoles (Ion Xe, Element, Gio, Nomad): a Python MCP server and a set of Claude skills, installed as one Claude Code plugin.
