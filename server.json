@@ -1,18 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.hufcat05/standby-lx",
-  "title": "Standby LX",
+  "name": "io.github.hufcat05/eos-programmer",
+  "title": "Eos Programmer",
   "description": "Natural-language programming for ETC Eos lighting consoles over OSC. Offline programming only.",
   "repository": {
-    "url": "https://github.com/hufcat05/standby-lx",
+    "url": "https://github.com/hufcat05/eos-programmer",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
     {
       "registryType": "pypi",
-      "identifier": "standby-lx",
-      "version": "0.1.0",
+      "identifier": "eos-programmer",
+      "version": "0.1.1",
       "transport": {
         "type": "stdio"
       },

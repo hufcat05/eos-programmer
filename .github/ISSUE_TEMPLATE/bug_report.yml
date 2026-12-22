@@ -48,7 +48,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Standby LX version
+      label: Eos Programmer version
       placeholder: "0.1.0"
   - type: textarea
     id: more

@@ -1,4 +1,4 @@
-# Contributing to standby-lx
+# Contributing to eos-programmer
 
 This project controls **real lighting hardware**, so the workflow is deliberate.
 Read this once; it'll save you (and the rig) trouble.
@@ -31,8 +31,8 @@ Read these, in order:
 
 See the **README** "Quick start" (Windows + Nomad) and "Developing this project"
 sections: create the venv, `pip install -e ".[dev,http]"`, enable OSC on
-Nomad (RX **and** TX, TCP port 9000, no SLIP), run `standby-lx`, and register
-it with Claude Code (`claude mcp add standby-lx -- standby-lx`).
+Nomad (RX **and** TX, TCP port 9000, no SLIP), run `eos-programmer`, and register
+it with Claude Code (`claude mcp add eos-programmer -- eos-programmer`).
 
 ## The non-negotiable rules (full detail in the dev skill)
 

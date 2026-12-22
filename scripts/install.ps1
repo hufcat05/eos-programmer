@@ -1,29 +1,29 @@
 <#
 .SYNOPSIS
-    Standby LX one-command installer (Windows).
+    Eos Programmer one-command installer (Windows).
 .DESCRIPTION
-    irm https://raw.githubusercontent.com/hufcat05/standby-lx/main/scripts/install.ps1 | iex
+    irm https://raw.githubusercontent.com/hufcat05/eos-programmer/main/scripts/install.ps1 | iex
 
     What it does, in order:
       1. Checks that Claude Code (the `claude` command) is installed.
       2. Installs `uv` (the Python launcher the plugin uses to run its server)
          if it is not already present, using uv's official installer.
       3. Adds this repository as a Claude Code plugin marketplace.
-      4. Installs the standby-lx plugin (the MCP server and the four skills).
+      4. Installs the eos-programmer plugin (the MCP server and the four skills).
 
     It does not touch a lighting console and it writes no venue files.
 #>
 $ErrorActionPreference = "Stop"
 
-$Repo = "hufcat05/standby-lx"
-$Plugin = "standby-lx"
+$Repo = "hufcat05/eos-programmer"
+$Plugin = "eos-programmer"
 
 if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
     throw "Claude Code is not installed (no 'claude' command found). Install it from https://claude.com/claude-code, sign in, then run this again."
 }
 
 if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
-    Write-Host "Installing uv (runs the Standby LX server; one-time)..."
+    Write-Host "Installing uv (runs the Eos Programmer server; one-time)..."
     Invoke-RestMethod https://astral.sh/uv/install.ps1 | Invoke-Expression
     # The uv installer puts the binary here; make it visible to the rest of
     # this script without requiring a new terminal.
@@ -33,11 +33,11 @@ if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
     }
 }
 
-Write-Host "Adding the Standby LX plugin marketplace..."
+Write-Host "Adding the Eos Programmer plugin marketplace..."
 claude plugin marketplace add $Repo
 if ($LASTEXITCODE -ne 0) { Write-Host "(marketplace already added, continuing)" }
 
-Write-Host "Installing the Standby LX plugin..."
+Write-Host "Installing the Eos Programmer plugin..."
 claude plugin install "$Plugin@$Plugin"
 if ($LASTEXITCODE -ne 0) { throw "Plugin install failed. See the message above." }
 

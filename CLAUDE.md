@@ -1,4 +1,4 @@
-# standby-lx — working instructions
+# eos-programmer — working instructions
 
 MCP server + Claude skills that drive an ETC Eos lighting console over OSC in
 natural language. **Offline programming only — never during a live show.**

@@ -1,11 +1,11 @@
 ---
 name: eos-control
-description: Program an ETC Eos lighting console (Ion Xe, Gio, Element, Nomad) in natural language through the standby-lx server — connect, understand the rig (patch, areas, fixture capabilities), build looks and scenes (e.g. "a warm sunset in E3 that fades over 4 seconds"), preview them, and promote approved cues. Use whenever the user wants to set channel levels/colors, build or preview a cue, or design a lighting look on an Eos console via standby-lx. OFFLINE PROGRAMMING ONLY — never during a live show.
+description: Program an ETC Eos lighting console (Ion Xe, Gio, Element, Nomad) in natural language through the eos-programmer server — connect, understand the rig (patch, areas, fixture capabilities), build looks and scenes (e.g. "a warm sunset in E3 that fades over 4 seconds"), preview them, and promote approved cues. Use whenever the user wants to set channel levels/colors, build or preview a cue, or design a lighting look on an Eos console via eos-programmer. OFFLINE PROGRAMMING ONLY — never during a live show.
 ---
 
-# Driving an Eos console with standby-lx
+# Driving an Eos console with eos-programmer
 
-You control a real lighting console through the **standby-lx** MCP server (OSC to
+You control a real lighting console through the **eos-programmer** MCP server (OSC to
 the board). Your job: turn what the designer says ("warm sunset in E3", "blue
 wash on the cyc at half", "cool backlight on the movers") into the right MCP
 tool calls, **reasoning about the actual rig** rather than assuming it.
@@ -649,6 +649,6 @@ case you happen to expect.
 ## When to use this skill
 
 Use it whenever the user wants to **set levels/colors, build or preview a
-look or cue, or design lighting** on an Eos console through standby-lx. For pure
+look or cue, or design lighting** on an Eos console through eos-programmer. For pure
 Eos command-line / OSC *syntax* questions, use the **eos-syntax** skill
 instead.

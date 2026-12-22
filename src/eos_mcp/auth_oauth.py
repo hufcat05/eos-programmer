@@ -261,14 +261,14 @@ class EosOAuthProvider(
         )
         body = f"""<!doctype html>
 <html><head><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>standby-lx — approve connection</title>
+<title>eos-programmer — approve connection</title>
 <style>
  body{{font-family:system-ui,sans-serif;max-width:24rem;margin:4rem auto;padding:0 1rem}}
  input,button{{font-size:1rem;padding:.6rem;width:100%;box-sizing:border-box;margin:.3rem 0}}
  button{{background:#1a73e8;color:#fff;border:0;border-radius:.4rem;cursor:pointer}}
 </style></head><body>
 <h2>Approve lighting console access</h2>
-<p>A client is asking to connect to your standby-lx server. Enter the access
+<p>A client is asking to connect to your eos-programmer server. Enter the access
 password to approve.</p>
 {err_html}
 <form method="post" action="{APPROVE_PATH}">

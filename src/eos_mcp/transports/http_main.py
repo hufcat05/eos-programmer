@@ -89,7 +89,7 @@ def main() -> None:
         provider.register_approval_routes(app)
     autoload_area_map()
     logger.info(
-        "standby-lx HTTP on %s:%s%s (auth=%s, public=%s)",
+        "eos-programmer HTTP on %s:%s%s (auth=%s, public=%s)",
         settings.http_host,
         settings.http_port,
         settings.http_path,

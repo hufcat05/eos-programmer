@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install (or refresh) the standby-lx Claude skills under ~/.claude/skills/.
+# Install (or refresh) the eos-programmer Claude skills under ~/.claude/skills/.
 #
 # Copies the skills from this repo's skills/ directory:
 #   - eos-control : the natural-language console-programming workflow

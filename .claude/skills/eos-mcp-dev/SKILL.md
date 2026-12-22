@@ -1,11 +1,11 @@
 ---
 name: eos-mcp-dev
-description: Develop, extend, or debug the standby-lx codebase itself (the Python MCP server + Claude skills for controlling ETC Eos lighting consoles over OSC). Use whenever you are WORKING ON this repository — adding a tool, fixing a bug, writing tests, investigating Eos OSC behavior, or shipping a phase — as opposed to operating a console (that's the eos-control skill). Encodes the project's architecture, the phased TDD + pull-request workflow, the test-environment automation rules, and the hard-won "never assume" discipline for Eos OSC.
+description: Develop, extend, or debug the eos-programmer codebase itself (the Python MCP server + Claude skills for controlling ETC Eos lighting consoles over OSC). Use whenever you are WORKING ON this repository — adding a tool, fixing a bug, writing tests, investigating Eos OSC behavior, or shipping a phase — as opposed to operating a console (that's the eos-control skill). Encodes the project's architecture, the phased TDD + pull-request workflow, the test-environment automation rules, and the hard-won "never assume" discipline for Eos OSC.
 ---
 
-# Developing standby-lx
+# Developing eos-programmer
 
-This skill carries the working knowledge needed to develop **standby-lx** the way
+This skill carries the working knowledge needed to develop **eos-programmer** the way
 it has been developed so far. If you cloned this repo and are about to change
 code, read this first. It is the difference between continuing the project's
 discipline and silently regressing it.

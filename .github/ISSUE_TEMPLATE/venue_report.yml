@@ -1,5 +1,5 @@
 name: Venue report
-description: You tried Standby LX at a theater (or on Nomad). Tell us how the first day went.
+description: You tried Eos Programmer at a theater (or on Nomad). Tell us how the first day went.
 labels: ["venue-report"]
 body:
   - type: markdown

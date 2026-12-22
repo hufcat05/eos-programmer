@@ -1,6 +1,6 @@
-# Test Standby LX at your venue
+# Test Eos Programmer at your venue
 
-Standby LX has run on ETCnomad and on one real console, in one in-the-round
+Eos Programmer has run on ETCnomad and on one real console, in one in-the-round
 theater. Every room is different, and the only way to find out what breaks in
 yours is for someone to try it there. This page is for that person.
 
@@ -65,7 +65,7 @@ A report from Nomad with your own show file loaded is still useful.
 
 ## What to send back
 
-Open a **[venue report](https://github.com/hufcat05/standby-lx/issues/new?template=venue_report.yml)**.
+Open a **[venue report](https://github.com/hufcat05/eos-programmer/issues/new?template=venue_report.yml)**.
 The form asks for the room's shape, the console and software version, a rough
 idea of the rig, where you got stuck, and what it got wrong. Short and blunt
 is fine.
@@ -99,7 +99,7 @@ offline, on a saved show. Running them needs the developer install (a clone
 of this repository; see "Installing from a clone" in [install.md](install.md)),
 for example `python -m scripts.probe_show_name`.
 
-Post the output as a **[probe run](https://github.com/hufcat05/standby-lx/issues/new?template=probe_run.yml)**.
+Post the output as a **[probe run](https://github.com/hufcat05/eos-programmer/issues/new?template=probe_run.yml)**.
 If your console disagrees with [eos-osc-findings.md](eos-osc-findings.md),
 that is exactly what we want to hear.
 
@@ -113,4 +113,4 @@ fixture quirk, or one probe result as a pull request is how this project is
 meant to grow; [CONTRIBUTING.md](../CONTRIBUTING.md) explains how.
 
 Questions before you start: ask in
-[Discussions](https://github.com/hufcat05/standby-lx/discussions).
+[Discussions](https://github.com/hufcat05/eos-programmer/discussions).

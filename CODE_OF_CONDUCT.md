@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Standby LX follows the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
+Eos Programmer follows the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
 That document is the full text of our standards; this page is the short version
 and says how to reach a maintainer.
 
