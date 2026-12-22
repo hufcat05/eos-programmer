@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Installs (or refreshes) the standby-lx Claude skills under ~/.claude/skills/.
+    Installs (or refreshes) the eos-programmer Claude skills under ~/.claude/skills/.
 .DESCRIPTION
     Copies the skills from this repo's skills/ directory:
       - eos-control : the natural-language console-programming workflow

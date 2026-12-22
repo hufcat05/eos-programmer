@@ -1,4 +1,4 @@
-"""FastMCP application factory for standby-lx.
+"""FastMCP application factory for eos-programmer.
 
 Phase 1 surface: connect / disconnect / ping / probe_capabilities, plus a
 resource that exposes the current capability snapshot. Subsequent phases
@@ -101,7 +101,7 @@ def create_app(
         extra["auth"] = auth
 
     app = FastMCP(
-        name="standby-lx",
+        name="eos-programmer",
         instructions=instructions or _DEFAULT_INSTRUCTIONS,
         **extra,
     )

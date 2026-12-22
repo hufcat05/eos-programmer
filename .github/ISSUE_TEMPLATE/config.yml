@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Question, idea, or "how do I…"
-    url: https://github.com/hufcat05/standby-lx/discussions
+    url: https://github.com/hufcat05/eos-programmer/discussions
     about: Ask in Discussions. Nothing is too basic, and you do not need to know lighting or software jargon.
   - name: Security or safety vulnerability
-    url: https://github.com/hufcat05/standby-lx/security/advisories/new
+    url: https://github.com/hufcat05/eos-programmer/security/advisories/new
     about: Report privately, not in a public issue.

@@ -6,8 +6,8 @@ name: Publish
 #
 # One-time setup before the first run (PyPI account owner only):
 #   pypi.org > Your projects > Publishing > add a PENDING trusted publisher:
-#     PyPI project name: standby-lx     Owner: hufcat05
-#     Repository: standby-lx            Workflow: publish.yml
+#     PyPI project name: eos-programmer     Owner: hufcat05
+#     Repository: eos-programmer            Workflow: publish.yml
 #     Environment: (leave empty)
 # No tokens or secrets are stored in this repository: both PyPI and the MCP
 # Registry authenticate this workflow through GitHub's OIDC identity.
@@ -57,7 +57,7 @@ jobs:
         timeout-minutes: 10
         run: |
           version="$(jq -r '.packages[0].version' server.json)"
-          until curl --fail --silent --output /dev/null "https://pypi.org/pypi/standby-lx/${version}/json"; do
+          until curl --fail --silent --output /dev/null "https://pypi.org/pypi/eos-programmer/${version}/json"; do
             sleep 15
           done
 

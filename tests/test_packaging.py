@@ -19,7 +19,7 @@ import eos_mcp
 from eos_mcp.config import EosSettings
 
 ROOT = Path(__file__).resolve().parent.parent
-PLUGIN_NAME = "standby-lx"
+PLUGIN_NAME = "eos-programmer"
 
 
 def _json(rel: str) -> dict[str, Any]:
@@ -62,8 +62,9 @@ def test_plugin_launch_command_is_a_declared_console_script() -> None:
 def test_legacy_commands_survive_the_rename() -> None:
     """Existing `claude mcp add ... eos-mcp-stdio` registrations keep working."""
     scripts = _pyproject()["project"]["scripts"]
-    assert scripts["eos-mcp-stdio"] == scripts["standby-lx"]
-    assert scripts["eos-mcp-http"] == scripts["standby-lx-http"]
+    assert scripts["eos-mcp-stdio"] == scripts["eos-programmer"]
+    assert scripts["eos-mcp-http"] == scripts["eos-programmer-http"]
+    assert not any(name.startswith("standby") for name in scripts)
 
 
 def test_plugin_settings_map_onto_real_settings_fields() -> None:

@@ -1,14 +1,14 @@
 {
-  "name": "standby-lx",
-  "displayName": "Standby LX",
-  "version": "0.1.0",
+  "name": "eos-programmer",
+  "displayName": "Eos Programmer",
+  "version": "0.1.1",
   "description": "Natural-language programming for ETC Eos lighting consoles (Ion Xe, Element, Gio, Nomad) over OSC. Offline programming only: AI-built cues stay in a sandbox cue list until you explicitly promote them.",
   "author": {
     "name": "hufcat05",
     "url": "https://github.com/hufcat05"
   },
-  "homepage": "https://github.com/hufcat05/standby-lx",
-  "repository": "https://github.com/hufcat05/standby-lx",
+  "homepage": "https://github.com/hufcat05/eos-programmer",
+  "repository": "https://github.com/hufcat05/eos-programmer",
   "license": "MIT",
   "keywords": [
     "lighting",
@@ -20,14 +20,14 @@
     "mcp"
   ],
   "mcpServers": {
-    "standby-lx": {
+    "eos-programmer": {
       "command": "uv",
       "args": [
         "run",
         "--quiet",
         "--project",
         "${CLAUDE_PLUGIN_ROOT}",
-        "standby-lx"
+        "eos-programmer"
       ],
       "env": {
         "EOS_MCP_CONSOLE_HOST": "${user_config.console_host}",

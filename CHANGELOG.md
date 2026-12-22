@@ -3,6 +3,23 @@
 Notable changes to Standby LX. Phase-by-phase development history is in
 [PROGRESS.md](PROGRESS.md).
 
+## 0.1.1 — 2026-12-22
+
+**Renamed to Eos Programmer** (`eos-programmer`). The project shipped v0.1.0
+one day earlier as Standby LX; the owner wanted the console named in the
+project's own name. Nothing else changed.
+
+- The plugin, the marketplace, the package and the server are now
+  `eos-programmer`. Install with
+  `/plugin install eos-programmer --marketplace hufcat05/eos-programmer`
+  or the one-line installers in the README.
+- New commands `eos-programmer` and `eos-programmer-http`. The one-day
+  `standby-lx` commands are gone; `eos-mcp-stdio` and `eos-mcp-http` still
+  work.
+- If you installed the `standby-lx` plugin, uninstall it
+  (`claude plugin uninstall standby-lx@standby-lx`) and install
+  `eos-programmer`. Venue files in `~/.eos-mcp/` are unaffected.
+
 ## 0.1.0 — 2026-12-21
 
 First tagged release, and the first under the name **Standby LX** (the

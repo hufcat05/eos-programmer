@@ -1,6 +1,6 @@
-# Standby LX (formerly eos-mcp) — Progress
+# Eos Programmer (formerly eos-mcp, briefly Standby LX) — Progress
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 ## Phase status
 
@@ -617,6 +617,30 @@ venues.
 Still open before a second theater: the 2026-11-04 list above, minus
 packaging (closed by this entry) — the unsigned Nomad manual tests,
 `scripts/acceptance.py` on a real console, and a proscenium venue.
+
+## 2026-12-22 renamed again: Standby LX → Eos Programmer, v0.1.1 (branch `chore/rename-eos-programmer`)
+
+Owner directive 2026-12-22: the name must itself say the project works
+with ETC Eos; the owner chose **Eos Programmer** (`eos-programmer`) from a
+shortlist. "Programmer" is the lighting job title for the person who
+operates the console for a designer, which is the role this fills.
+
+- Every `standby-lx` / "Standby LX" in the 2026-12-21 entry above now reads
+  `eos-programmer` / "Eos Programmer" in the tree: repo, plugin,
+  marketplace, package, server name, commands, installers, `server.json`
+  (`io.github.hufcat05/eos-programmer`), docs. That entry is left as
+  written, as history.
+- The one-day `standby-lx` console commands were dropped (no known users);
+  `eos-mcp-stdio` / `eos-mcp-http` remain. Everything "deliberately NOT
+  renamed" in the entry above is still not renamed.
+- Version 0.1.1; v0.1.0 stays tagged as the Standby LX release.
+- **Trademark note:** "Eos" is ETC's mark. The owner was told the risk
+  (ETC could ask for a rename) and chose the name knowingly; the README
+  keeps the unaffiliation statement.
+- Verified after v0.1.0 was cut (so not in the entry above): a real
+  `claude plugin install` from GitHub into a clean Claude config on
+  Windows, and the server starting from the installed plugin folder.
+  Still not verified: the installer scripts end to end, macOS/Linux.
 
 ## Sub-task log
 

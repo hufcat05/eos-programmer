@@ -1,6 +1,6 @@
 # Security
 
-Standby LX sends commands to real lighting hardware, so a security or safety
+Eos Programmer sends commands to real lighting hardware, so a security or safety
 problem here can mean lights doing something nobody asked for.
 
 ## Report privately

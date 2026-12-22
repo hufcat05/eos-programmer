@@ -1,13 +1,13 @@
 # Install & run (live theater)
 
-How to get Standby LX driving a real Eos console (Ion Xe / Gio / Element)
+How to get Eos Programmer driving a real Eos console (Ion Xe / Gio / Element)
 from Claude Code. **The supported setup is one laptop**: Claude Code and
-Standby LX run on a laptop that is on the same network as the console.
+Eos Programmer run on a laptop that is on the same network as the console.
 Claude Code launches the server over stdio; the server reaches the board
 over OSC by its IP. Nothing is exposed, no tunnel, no open ports.
 
 ```
- laptop: Claude Code ──stdio──> standby-lx ──OSC/TCP──> Eos console
+ laptop: Claude Code ──stdio──> eos-programmer ──OSC/TCP──> Eos console
                       (same network as the console)
 ```
 
@@ -37,22 +37,22 @@ time the server starts.
 **macOS / Linux**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/hufcat05/standby-lx/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/hufcat05/eos-programmer/main/scripts/install.sh | sh
 ```
 
 **Windows (PowerShell)**
 
 ```pwsh
-irm https://raw.githubusercontent.com/hufcat05/standby-lx/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/hufcat05/eos-programmer/main/scripts/install.ps1 | iex
 ```
 
 This installs uv if it is missing, adds this repository as a Claude Code
-plugin marketplace, and installs the **standby-lx** plugin: the MCP server
+plugin marketplace, and installs the **eos-programmer** plugin: the MCP server
 and the four skills together. If you already have uv, the same thing from
 inside Claude Code is:
 
 ```
-/plugin install standby-lx --marketplace hufcat05/standby-lx
+/plugin install eos-programmer --marketplace hufcat05/eos-programmer
 ```
 
 The first time Claude Code starts the server, uv downloads Python and the
@@ -60,8 +60,8 @@ server's dependencies. That takes a minute or so and needs the internet; if
 the tools are not there on the very first launch, wait and restart Claude
 Code once.
 
-**To update later:** `claude plugin marketplace update standby-lx`, then
-`claude plugin update standby-lx@standby-lx`, then restart Claude Code. Your
+**To update later:** `claude plugin marketplace update eos-programmer`, then
+`claude plugin update eos-programmer@eos-programmer`, then restart Claude Code. Your
 venue files live in `~/.eos-mcp/`, outside the plugin, and survive updates.
 
 ## 3. Enable OSC on the console & find its IP
@@ -92,7 +92,7 @@ Nothing to do: the plugin installed them. Four skills ship with it:
 **eos-onboard** (one-time theater setup), **eos-control** (the everyday
 natural-language workflow), **eos-effects** (the chases/rainbows/movement
 reference), and **eos-syntax** (an Eos command-line reference). In Claude
-Code they are listed as `standby-lx:eos-onboard` and so on; you do not need
+Code they are listed as `eos-programmer:eos-onboard` and so on; you do not need
 to type those names, just say what you want.
 
 ## 5. Tell it where the console is (optional)
@@ -100,11 +100,11 @@ to type those names, just say what you want.
 You can simply say the address in conversation ("connect to the console at
 10.101.1.50 port 3032"). To save it so you never have to, set the plugin's
 two options, **Console IP address** and **Console OSC TCP port**: run
-`/plugin` in Claude Code, choose standby-lx, and configure it. From a
+`/plugin` in Claude Code, choose eos-programmer, and configure it. From a
 terminal the same thing is:
 
 ```bash
-claude plugin install standby-lx@standby-lx --config console_host=10.101.1.50 --config console_port=3032
+claude plugin install eos-programmer@eos-programmer --config console_host=10.101.1.50 --config console_port=3032
 ```
 
 Left alone, the defaults are `127.0.0.1` and `9000` (ETCnomad on the same
@@ -116,14 +116,14 @@ If you are changing the code, work from a clone and register that copy
 directly instead of using the plugin:
 
 ```bash
-git clone https://github.com/hufcat05/standby-lx.git
-cd standby-lx
+git clone https://github.com/hufcat05/eos-programmer.git
+cd eos-programmer
 uv venv && uv pip install -e ".[dev,http]"
-claude mcp add standby-lx --scope user -- /ABS/PATH/standby-lx/.venv/bin/standby-lx
+claude mcp add eos-programmer --scope user -- /ABS/PATH/eos-programmer/.venv/bin/eos-programmer
 ./scripts/install_skill.sh            # copies the skills to ~/.claude/skills/
 ```
 
-(On Windows the script is `.venv\Scripts\standby-lx.exe` and the skill
+(On Windows the script is `.venv\Scripts\eos-programmer.exe` and the skill
 installer is `scripts\install_skill.ps1`.) `EOS_MCP_CONSOLE_HOST` and
 `EOS_MCP_CONSOLE_PORT` set the defaults in this mode; see
 `config/server.env.example`.
@@ -172,12 +172,12 @@ test cues with `raw_command "Delete Cue 1 / 90 # #"`.
   off), or SLIP is checked when it shouldn't be. Fix at the desk, step 3.
 - **Connected but `load_show` finds nothing:** wrong board IP, or the console
   has no patch.
-- **No Standby LX tools at all:** run `/mcp` in Claude Code and look at the
-  standby-lx server. On the very first launch uv may still be downloading
+- **No Eos Programmer tools at all:** run `/mcp` in Claude Code and look at the
+  eos-programmer server. On the very first launch uv may still be downloading
   Python; wait a minute and restart Claude Code. If it says `uv` was not
   found, open a new terminal (so the PATH change from the installer applies)
   and start Claude Code from there.
-- **Skill didn't load:** run `/plugin` and check standby-lx is installed and
+- **Skill didn't load:** run `/plugin` and check eos-programmer is installed and
   enabled; restart Claude Code.
 - **A new tool is "missing":** a long-lived stdio MCP keeps its startup tool
   set — fully exit and relaunch Claude Code after updating the plugin.
@@ -186,7 +186,7 @@ test cues with `raw_command "Delete Cue 1 / 90 # #"`.
 
 ## Other transports (parked)
 
-A Streamable HTTP + OAuth transport (`standby-lx-http`, also available under
+A Streamable HTTP + OAuth transport (`eos-programmer-http`, also available under
 its old name `eos-mcp-http`) and a Cloudflare Tunnel guide exist for remote
 or phone access (`docs/cloudflare-tunnel.md`). They are built and
 smoke-tested but **not the supported path** — the project assumes Claude
@@ -194,6 +194,6 @@ Code on a laptop beside the console.
 
 ## Coming later: an API-based Claude
 
-Connecting Standby LX to an API-based Claude (your own agent or app on the
+Connecting Eos Programmer to an API-based Claude (your own agent or app on the
 Claude API, without Claude Code) is planned for a later release. It is not
 part of v0.1.0 and there is no supported way to do it yet.

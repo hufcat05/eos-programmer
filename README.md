@@ -1,12 +1,12 @@
-# Standby LX
+# Eos Programmer
 
 Natural-language programming for ETC Eos lighting consoles (Ion Xe, Element, Gio, Nomad): a Python MCP server and a set of Claude skills, installed as one Claude Code plugin.
 
-*"Standby LX 42"* is what a stage manager says before a light cue. Nothing happens until someone says *Go*. That is how this project works: what the assistant builds waits in a sandbox cue list, and it reaches your show only when you say so.
+In lighting, the *programmer* is the person at the console who turns what the designer asks for into keystrokes. Eos Programmer does that job from plain language, for the many venues that have a console and nobody to program it. Like a good programmer, it does not put anything in your show on its own: what it builds waits in a sandbox cue list and reaches your show only when you say so.
 
 **Programming-mode only.** This system is designed for offline programming sessions and previewing. It is not for live show playback.
 
-> Formerly **eos-mcp** (renamed 2026-12-21; the old GitHub address redirects here). The `eos-mcp-stdio` command, the `EOS_MCP_*` settings and the `~/.eos-mcp/` venue folder keep their names, so an existing setup keeps working.
+> Formerly **eos-mcp**, and for one day (the v0.1.0 release) **Standby LX**; the old GitHub addresses redirect here. The `eos-mcp-stdio` command, the `EOS_MCP_*` settings and the `~/.eos-mcp/` venue folder keep their names, so an existing setup keeps working.
 
 ## Install (one command)
 
@@ -15,13 +15,13 @@ You need [Claude Code](https://claude.com/claude-code) installed and signed in, 
 **macOS / Linux**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/hufcat05/standby-lx/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/hufcat05/eos-programmer/main/scripts/install.sh | sh
 ```
 
 **Windows (PowerShell)**
 
 ```pwsh
-irm https://raw.githubusercontent.com/hufcat05/standby-lx/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/hufcat05/eos-programmer/main/scripts/install.ps1 | iex
 ```
 
 The installer adds [uv](https://docs.astral.sh/uv/) if you do not have it (it runs the server and fetches the right Python for you), then installs the plugin. Read [`scripts/install.sh`](scripts/install.sh) or [`scripts/install.ps1`](scripts/install.ps1) first if you like; each is about forty lines.
@@ -29,16 +29,16 @@ The installer adds [uv](https://docs.astral.sh/uv/) if you do not have it (it ru
 Already have uv? Then it is one Claude Code command:
 
 ```
-/plugin install standby-lx --marketplace hufcat05/standby-lx
+/plugin install eos-programmer --marketplace hufcat05/eos-programmer
 ```
 
 Then start Claude Code and say **"help me set up my theater."** Full walk-through, console settings and troubleshooting: [docs/install.md](docs/install.md).
 
-<!-- mcp-name: io.github.hufcat05/standby-lx -->
+<!-- mcp-name: io.github.hufcat05/eos-programmer -->
 
 ### Look before you install
 
-[![Standby LX MCP server](https://glama.ai/mcp/servers/hufcat05/eos-mcp/badges/score.svg)](https://glama.ai/mcp/servers/hufcat05/eos-mcp)
+[![Eos Programmer MCP server](https://glama.ai/mcp/servers/hufcat05/eos-mcp/badges/score.svg)](https://glama.ai/mcp/servers/hufcat05/eos-mcp)
 
 The [Glama listing](https://glama.ai/mcp/servers/hufcat05/eos-mcp) (still under the project's old name) lets you browse all of the server's tools and see its quality score without installing anything.
 
@@ -46,7 +46,7 @@ The [Glama listing](https://glama.ai/mcp/servers/hufcat05/eos-mcp) (still under 
 
 This has run on ETCnomad and on one real console, in one in-the-round theater. It needs more rooms. If you have an Eos-family console and an afternoon when the stage is dark, [docs/test-at-your-venue.md](docs/test-at-your-venue.md) says what to try and what to send back. Skeptical of AI near your rig? You can help without using it at all: run one of the probe scripts on your console and post what it printed.
 
-Questions and ideas go in [Discussions](https://github.com/hufcat05/standby-lx/discussions).
+Questions and ideas go in [Discussions](https://github.com/hufcat05/eos-programmer/discussions).
 
 ## What it does
 
@@ -58,7 +58,7 @@ Questions and ideas go in [Discussions](https://github.com/hufcat05/standby-lx/d
 
 ### Coming later: an API-based Claude
 
-Today the only supported way in is Claude Code. Connecting Standby LX to an API-based Claude (your own agent or app built on the Claude API, with no Claude Code in the loop) is planned for a later release and is **not in v0.1.0**. The server is a standard MCP server, so nothing in the design blocks it; what is missing is a supported, tested path and its documentation.
+Today the only supported way in is Claude Code. Connecting Eos Programmer to an API-based Claude (your own agent or app built on the Claude API, with no Claude Code in the loop) is planned for a later release and is **not in v0.1.0**. The server is a standard MCP server, so nothing in the design blocks it; what is missing is a supported, tested path and its documentation.
 
 > **New to Eos?** See [`docs/eos-concepts.md`](docs/eos-concepts.md) for a developer-oriented primer on the domain (channels, cues, **tracking**, palettes, blind vs live, the sandbox model) — enough to work on this codebase without being a lighting designer.
 
@@ -98,7 +98,7 @@ to this software:
 ## Skills
 
 Four Claude skills ship in [`skills/`](skills/) and are installed by the
-plugin (they appear as `standby-lx:eos-control` and so on):
+plugin (they appear as `eos-programmer:eos-control` and so on):
 
 - **eos-control** — the natural-language workflow: connect, understand the rig
   (areas + fixture capabilities), build/preview looks and scenes, and promote
@@ -116,7 +116,7 @@ plugin (they appear as `standby-lx:eos-control` and so on):
 ## Install & run against a real console
 
 See **[docs/install.md](docs/install.md)** for the live-theater setup (Claude
-Code + Standby LX on one laptop on the console's network). The Quick start below
+Code + Eos Programmer on one laptop on the console's network). The Quick start below
 is for local development on Windows + Nomad, working from a clone of this repo
 instead of the installed plugin.
 
@@ -158,7 +158,7 @@ which is fine for programming/testing); it's your disposable virtual theater.
    auto-loads, is tuned to this rig.
 4. Run the stdio server:
    ```pwsh
-   standby-lx
+   eos-programmer
    ```
 5. Or run the tests:
    ```pwsh
@@ -172,11 +172,11 @@ clone it and pick up the work with the same context and discipline.
 
 ### Run the MCP and the skill together, locally
 
-1. **Install + run the MCP** as in the Quick start above (`standby-lx`), with
+1. **Install + run the MCP** as in the Quick start above (`eos-programmer`), with
    ETC Nomad providing a virtual console on `127.0.0.1:9000`.
 2. **Register the MCP with Claude Code** so the skill can call its tools:
    ```pwsh
-   claude mcp add standby-lx -- standby-lx
+   claude mcp add eos-programmer -- eos-programmer
    ```
    (or point at the venv entry point directly; `eos-mcp-stdio` is the same
    command under its old name). Confirm with `claude mcp list`. If you also
@@ -252,7 +252,7 @@ See the implementation plan in [`docs/`](docs/) and [PROGRESS.md](PROGRESS.md).
 
 MIT — see [LICENSE](LICENSE).
 
-Standby LX is an independent open-source project. It is not affiliated with,
+Eos Programmer is an independent open-source project. It is not affiliated with,
 endorsed by, or supported by ETC (Electronic Theatre Controls, Inc.). "Eos",
 "Ion", "Gio", "Element", and "ETCnomad" are trademarks of ETC and are used
 here only to identify the consoles this software talks to.

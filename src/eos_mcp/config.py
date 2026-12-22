@@ -1,4 +1,4 @@
-"""Runtime settings for standby-lx."""
+"""Runtime settings for eos-programmer."""
 
 from __future__ import annotations
 
